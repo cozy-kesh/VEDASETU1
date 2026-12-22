@@ -1,0 +1,5258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VedaSetu — Book Bramanas for Poojas &amp; Sacred Rituals</title>
+  <meta
+    name="description"
+    content="Book verified Bramanas by exact pooja category, compare transparent dakshina across priests, view priest phone numbers directly, and share your event location only with the Bramana you book."
+  />
+  <style>
+/* ==========================================================================
+   VedaSetu — Warm Sacred Modernism Design System
+   Zero external dependencies; crisp offline & online typography.
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --bg-page: #faf6ef;
+  --bg-subtle: #f3ece1;
+  --bg-card: #ffffff;
+  --bg-card-warm: #fffaf2;
+  --bg-glass: rgba(250, 246, 239, 0.92);
+
+  --ink-900: #231a14;
+  --ink-700: #42352c;
+  --ink-500: #6b5c50;
+  --ink-400: #8f7f72;
+
+  --line-soft: #e6dac8;
+  --line-strong: #d3c2aa;
+
+  --primary: #8e2420;        /* Deep Sindoor / Vermilion */
+  --primary-hover: #731b18;
+  --primary-soft: #f9ebe9;
+  --primary-border: #e5b8b4;
+
+  --saffron: #c8741a;        /* Marigold Saffron */
+  --saffron-soft: #fdf2e3;
+  --saffron-border: #ecc898;
+
+  --gold: #a87f35;
+  --gold-soft: #f8f1df;
+
+  --emerald: #1c6b48;        /* Verified & Shared Location */
+  --emerald-soft: #e7f4ee;
+  --emerald-border: #b3dac8;
+
+  --amber: #9b5a0c;
+  --amber-soft: #fef3de;
+
+  --slate-blue: #2d4e6f;
+  --slate-blue-soft: #ebf2f8;
+
+  --danger: #b42318;
+  --danger-soft: #fef3f2;
+
+  /* Typography */
+  --font-serif: Georgia, "Cambria", "Times New Roman", serif;
+  --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+  /* Radii & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(35, 26, 20, 0.05), 0 2px 8px rgba(35, 26, 20, 0.03);
+  --shadow-md: 0 8px 24px rgba(35, 26, 20, 0.07), 0 2px 6px rgba(35, 26, 20, 0.04);
+  --shadow-lg: 0 18px 48px rgba(35, 26, 20, 0.14), 0 4px 12px rgba(35, 26, 20, 0.06);
+
+  --container: 1200px;
+  --header-h: 72px;
+  --transition: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-900);
+  background:
+    radial-gradient(900px 420px at 88% -80px, rgba(200, 116, 26, 0.08), transparent 70%),
+    radial-gradient(700px 380px at 8% -60px, rgba(142, 36, 32, 0.06), transparent 70%),
+    var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  font-family: var(--font-serif);
+  color: var(--ink-900);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: var(--primary);
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+}
+
+.skip-link:focus {
+  left: 12px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.icon {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  flex-shrink: 0;
+}
+
+.icon--sm {
+  width: 15px;
+  height: 15px;
+}
+
+.icon--lg {
+  width: 24px;
+  height: 24px;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--header-h);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.header-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 0;
+  background: transparent;
+  padding: 4px 6px 4px 0;
+  text-align: left;
+}
+
+.brand-mark svg {
+  display: block;
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 4px 12px rgba(142, 36, 32, 0.2);
+  border-radius: 10px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  color: var(--ink-500);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.primary-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--bg-subtle);
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-soft);
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  background: transparent;
+  color: var(--ink-700);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background var(--transition), color var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.nav-btn:hover {
+  color: var(--ink-900);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.nav-btn.is-active {
+  background: var(--bg-card);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--bg-subtle);
+  color: var(--ink-700);
+}
+
+.nav-btn.is-active .nav-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.nav-badge--accent {
+  background: var(--saffron);
+  color: #fff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: 0.9rem;
+  line-height: 1.2;
+  transition: all var(--transition);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--primary) 0%, #a52d26 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(142, 36, 32, 0.24);
+}
+
+.btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(142, 36, 32, 0.3);
+}
+
+.btn--secondary {
+  background: var(--saffron-soft);
+  color: #8b4c09;
+  border-color: var(--saffron-border);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  background: #fbe6cb;
+}
+
+.btn--outline {
+  background: var(--bg-card);
+  color: var(--ink-900);
+  border-color: var(--line-strong);
+}
+
+.btn--outline:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--ink-700);
+  border-color: transparent;
+}
+
+.btn--ghost:hover:not(:disabled) {
+  background: var(--bg-subtle);
+  color: var(--ink-900);
+}
+
+.btn--emerald {
+  background: var(--emerald);
+  color: #fff;
+}
+
+.btn--emerald:hover:not(:disabled) {
+  background: #155337;
+}
+
+.btn--danger-outline {
+  background: transparent;
+  color: var(--danger);
+  border-color: #f0b9b5;
+}
+
+.btn--danger-outline:hover:not(:disabled) {
+  background: var(--danger-soft);
+}
+
+.btn--sm {
+  padding: 7px 12px;
+  font-size: 0.82rem;
+}
+
+.btn--xs {
+  padding: 5px 9px;
+  font-size: 0.78rem;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-card);
+  color: var(--ink-700);
+  transition: all var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--primary-border);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.text-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: inherit;
+}
+
+.text-link:hover {
+  color: var(--primary-hover);
+}
+
+/* ==========================================================================
+   Main & Views
+   ========================================================================== */
+
+.main-content {
+  flex: 1;
+  padding-bottom: 72px;
+}
+
+.view {
+  display: none;
+}
+
+.view.is-active {
+  display: block;
+  animation: fadeIn 220ms ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   Hero Section (Explore View)
+   ========================================================================== */
+
+.hero {
+  padding: 36px 0 24px;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  padding: 34px 36px;
+  background:
+    radial-gradient(500px 260px at 100% 0%, rgba(200, 116, 26, 0.14), transparent 70%),
+    linear-gradient(135deg, #fffaf2 0%, #f8efe0 100%);
+  border: 1px solid var(--line-soft);
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.hero h1 {
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.hero-subtitle {
+  color: var(--ink-700);
+  font-size: 1rem;
+  max-width: 58ch;
+  margin-bottom: 20px;
+}
+
+.hero-search-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 240px;
+}
+
+.search-box .icon {
+  position: absolute;
+  left: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-400);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-900);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(142, 36, 32, 0.12);
+}
+
+.hero-privacy-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.privacy-panel-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+  margin-bottom: 12px;
+}
+
+.privacy-rule-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.privacy-rule-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.86rem;
+  color: var(--ink-700);
+}
+
+.rule-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.rule-dot--yes {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.rule-dot--no {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.rule-dot--gold {
+  background: var(--saffron-soft);
+  color: var(--amber);
+}
+
+/* ==========================================================================
+   Stats Strip & Filter Pills
+   ========================================================================== */
+
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 18px 0 16px;
+}
+
+.section-header h2 {
+  font-size: 1.5rem;
+}
+
+.section-subtitle {
+  color: var(--ink-500);
+  font-size: 0.92rem;
+  margin-top: 2px;
+}
+
+.chip-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-soft);
+  background: var(--bg-card);
+  color: var(--ink-700);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.chip:hover {
+  border-color: var(--line-strong);
+  background: var(--bg-card-warm);
+}
+
+.chip.is-active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* ==========================================================================
+   Categories Grid
+   ========================================================================== */
+
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.category-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--saffron-border);
+}
+
+.category-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.category-emblem {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--saffron-soft), var(--primary-soft));
+  border: 1px solid var(--saffron-border);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.category-group-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-500);
+  background: var(--bg-subtle);
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+}
+
+.category-card h3 {
+  font-size: 1.18rem;
+  margin-bottom: 2px;
+}
+
+.category-sanskrit {
+  font-size: 0.82rem;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.category-tagline {
+  font-size: 0.87rem;
+  color: var(--ink-500);
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.category-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.category-price-range {
+  display: flex;
+  flex-direction: column;
+}
+
+.category-price-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  font-weight: 700;
+}
+
+.category-price-value {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.category-count-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  white-space: nowrap;
+}
+
+.category-count-pill--empty {
+  background: var(--bg-subtle);
+  color: var(--ink-500);
+}
+
+/* ==========================================================================
+   Category Detail View & Cost Distribution Bar
+   ========================================================================== */
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--ink-500);
+  padding: 20px 0 12px;
+}
+
+.breadcrumb-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--primary);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.breadcrumb-link:hover {
+  text-decoration: underline;
+}
+
+.category-banner {
+  background: linear-gradient(135deg, #fffaf2 0%, #f7ecdc 100%);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 18px;
+}
+
+.category-banner-main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.category-banner-left {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  max-width: 720px;
+}
+
+.category-banner-left .category-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+}
+
+.category-banner h1 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+}
+
+.category-banner-desc {
+  color: var(--ink-700);
+  font-size: 0.94rem;
+  margin-top: 6px;
+}
+
+.category-banner-tags {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.info-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.79rem;
+  color: var(--ink-700);
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+}
+
+.info-tag--strict {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.info-tag--privacy {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+/* Cost Summary Strip */
+.cost-strip {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) 1.8fr;
+  gap: 14px;
+  align-items: center;
+}
+
+.cost-stat {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 13px;
+}
+
+.cost-stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-400);
+  font-weight: 700;
+}
+
+.cost-stat-value {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink-900);
+  margin-top: 1px;
+}
+
+.cost-stat-value--low {
+  color: var(--emerald);
+}
+
+.cost-stat-value--high {
+  color: var(--primary);
+}
+
+.cost-spectrum {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+}
+
+.cost-spectrum-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: var(--ink-500);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.spectrum-track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, #b3dac8 0%, #ecc898 55%, #e5b8b4 100%);
+  margin: 6px 8px 4px;
+}
+
+.spectrum-dot {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--primary);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--transition);
+}
+
+.spectrum-dot:hover {
+  transform: translate(-50%, -50%) scale(1.28);
+  z-index: 2;
+}
+
+.spectrum-dot--low {
+  background: var(--emerald);
+}
+
+/* Filter Toolbar */
+.filter-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-500);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.select-input, .text-input, .textarea-input {
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  background: var(--bg-card);
+  color: var(--ink-900);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.select-input:focus, .text-input:focus, .textarea-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(142, 36, 32, 0.12);
+}
+
+.range-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--ink-700);
+}
+
+.range-control input[type="range"] {
+  accent-color: var(--primary);
+  width: 120px;
+}
+
+.toggle-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.toggle-chip.is-active {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: var(--emerald);
+}
+
+/* ==========================================================================
+   Bramana Cards Grid
+   ========================================================================== */
+
+.bramanas-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.bramana-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.bramana-card:hover {
+  border-color: var(--saffron-border);
+  box-shadow: var(--shadow-md);
+}
+
+.bramana-card.is-compared {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(142, 36, 32, 0.14);
+}
+
+.bramana-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.bramana-identity {
+  display: flex;
+  gap: 13px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f3dfd2, #f8e9d0);
+  border: 2px solid var(--saffron-border);
+  color: var(--primary);
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatar--lg {
+  width: 60px;
+  height: 60px;
+  font-size: 1.25rem;
+}
+
+.bramana-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.bramana-card h3 {
+  font-size: 1.12rem;
+}
+
+.verified-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--emerald);
+  background: var(--emerald-soft);
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+}
+
+.bramana-sub {
+  font-size: 0.83rem;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.price-box {
+  text-align: right;
+  flex-shrink: 0;
+  background: var(--bg-card-warm);
+  border: 1px solid var(--saffron-border);
+  border-radius: var(--radius-sm);
+  padding: 7px 12px;
+}
+
+.price-label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+  font-weight: 700;
+}
+
+.price-amount {
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+
+.price-tier {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.price-tier--low {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.price-tier--mid {
+  background: var(--saffron-soft);
+  color: var(--amber);
+}
+
+.price-tier--high {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+/* Contact Privacy Row — Phone Visible, NO Location */
+.bramana-phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  margin-bottom: 12px;
+}
+
+.phone-display {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--ink-900);
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+}
+
+.phone-display .icon {
+  color: var(--emerald);
+}
+
+.phone-private-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.phone-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bramana-stats {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  color: var(--ink-700);
+  margin-bottom: 10px;
+}
+
+.stat-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.stat-inline .icon {
+  color: var(--gold);
+}
+
+.bramana-bio {
+  font-size: 0.88rem;
+  color: var(--ink-700);
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.bramana-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.mini-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-subtle);
+  color: var(--ink-700);
+}
+
+.mini-tag--emerald {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.mini-tag--cat {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-700);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.mini-tag--cat:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.other-cats-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--line-soft);
+}
+
+.other-cats-label {
+  font-size: 0.73rem;
+  color: var(--ink-400);
+  font-weight: 700;
+}
+
+.bramana-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.compare-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+  user-select: none;
+}
+
+.compare-check input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+}
+
+.footer-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Sticky Compare Tray
+   ========================================================================== */
+
+.compare-tray {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  width: min(92vw, 760px);
+  background: var(--ink-900);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.compare-tray[hidden] {
+  display: none;
+}
+
+.compare-tray-items {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compare-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.compare-pill button {
+  border: 0;
+  background: none;
+  color: #ffd9d6;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.compare-tray-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   Bookings Cards (My Bookings & Bramana Portal Incoming)
+   ========================================================================== */
+
+.page-header {
+  padding: 28px 0 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+}
+
+.page-header p {
+  color: var(--ink-500);
+  margin-top: 4px;
+  max-width: 62ch;
+}
+
+.bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.booking-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.booking-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.booking-id {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-400);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.booking-title {
+  font-size: 1.18rem;
+  margin-top: 2px;
+}
+
+.booking-status-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.status-badge--pending {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.status-badge--confirmed {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+.status-badge--completed {
+  background: var(--slate-blue-soft);
+  color: var(--slate-blue);
+}
+
+.status-badge--cancelled {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  padding: 16px 0;
+}
+
+.booking-detail-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+
+.booking-detail-box--location {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+}
+
+.detail-box-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  color: var(--ink-500);
+  margin-bottom: 8px;
+}
+
+.booking-detail-box--location .detail-box-title {
+  color: var(--emerald);
+}
+
+.detail-primary {
+  font-weight: 700;
+  color: var(--ink-900);
+  font-size: 0.96rem;
+}
+
+.detail-line {
+  font-size: 0.87rem;
+  color: var(--ink-700);
+  margin-top: 4px;
+}
+
+.detail-landmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #145338;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 4px 9px;
+  border-radius: 6px;
+}
+
+.booking-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* ==========================================================================
+   Bramana Portal Tabs & Forms
+   ========================================================================== */
+
+.portal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.subtabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.subtab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-700);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all var(--transition);
+}
+
+.subtab-btn:hover {
+  background: var(--bg-subtle);
+}
+
+.subtab-btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.active-bramana-switcher {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.active-bramana-switcher label {
+  font-weight: 700;
+  color: var(--ink-500);
+  white-space: nowrap;
+}
+
+.portal-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--saffron-soft);
+  border: 1px solid var(--saffron-border);
+  color: #6f3d08;
+  font-size: 0.87rem;
+  margin-bottom: 18px;
+}
+
+.portal-notice--emerald {
+  background: var(--emerald-soft);
+  border-color: var(--emerald-border);
+  color: #144d34;
+}
+
+/* Forms */
+.form-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-section {
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.form-section:last-of-type {
+  border-bottom: 0;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+}
+
+.form-section-title {
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.form-section-desc {
+  font-size: 0.86rem;
+  color: var(--ink-500);
+  margin-bottom: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ink-700);
+}
+
+.required-mark {
+  color: var(--primary);
+}
+
+.field-hint {
+  font-size: 0.77rem;
+  color: var(--ink-500);
+}
+
+.field-hint--privacy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--emerald);
+  font-weight: 600;
+}
+
+.lang-chips-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.lang-chip-btn {
+  border: 1px solid var(--line-strong);
+  background: var(--bg-card);
+  color: var(--ink-700);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.lang-chip-btn.is-selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Multi-Category & Expected Dakshina Picker */
+.service-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.service-pick-item {
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  padding: 12px 14px;
+  transition: all var(--transition);
+}
+
+.service-pick-item.is-selected {
+  background: var(--bg-card-warm);
+  border-color: var(--primary-border);
+  box-shadow: 0 2px 8px rgba(142, 36, 32, 0.07);
+}
+
+.service-pick-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.service-pick-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.service-pick-left input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.service-pick-name {
+  font-weight: 700;
+  color: var(--ink-900);
+  font-size: 0.93rem;
+}
+
+.service-pick-range {
+  font-size: 0.75rem;
+  color: var(--ink-500);
+}
+
+.service-pick-fields {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line-strong);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.currency-input-wrap {
+  position: relative;
+}
+
+.currency-prefix {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--ink-500);
+}
+
+.currency-input-wrap .text-input {
+  width: 100%;
+  padding-left: 26px;
+}
+
+.form-error {
+  background: var(--danger-soft);
+  border: 1px solid #f0b9b5;
+  color: var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 0.87rem;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+/* Profile summary stats inside Bramana Portal */
+.portal-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+
+.kpi-label {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-500);
+  font-weight: 700;
+}
+
+.kpi-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-family: var(--font-serif);
+  color: var(--ink-900);
+  margin-top: 2px;
+}
+
+/* ==========================================================================
+   Modal & Dialogs
+   ========================================================================== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(28, 20, 14, 0.52);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--line-soft);
+  animation: modalIn 190ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-dialog--wide {
+  max-width: 900px;
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--line-soft);
+  position: sticky;
+  top: 0;
+  background: var(--bg-card);
+  z-index: 2;
+}
+
+.modal-header h2 {
+  font-size: 1.32rem;
+}
+
+.modal-body {
+  padding: 20px 24px;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 24px 20px;
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-card-warm);
+}
+
+.booking-summary-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: var(--bg-card-warm);
+  border: 1px solid var(--saffron-border);
+  border-radius: var(--radius-sm);
+  padding: 12px 15px;
+  margin-bottom: 18px;
+}
+
+.location-fieldset {
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.location-fieldset-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  color: var(--emerald);
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+}
+
+.location-fieldset-desc {
+  font-size: 0.8rem;
+  color: #1c593e;
+  margin-bottom: 12px;
+}
+
+/* Comparison Table */
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 11px 13px;
+  border-bottom: 1px solid var(--line-soft);
+  text-align: left;
+  vertical-align: top;
+}
+
+.compare-table thead th {
+  background: var(--bg-card-warm);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  border-bottom: 2px solid var(--line-strong);
+}
+
+.compare-table tbody th {
+  width: 165px;
+  font-weight: 700;
+  color: var(--ink-500);
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.compare-diff-note {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ink-500);
+  margin-top: 2px;
+}
+
+.compare-diff-note--best {
+  color: var(--emerald);
+}
+
+/* Profile Modal Services List */
+.profile-services-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.profile-service-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 13px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.profile-service-row.is-current {
+  background: var(--primary-soft);
+  border-color: var(--primary-border);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 46px 24px;
+  background: var(--bg-card);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+}
+
+.empty-state h3 {
+  font-size: 1.2rem;
+  margin: 12px 0 6px;
+}
+
+.empty-state p {
+  color: var(--ink-500);
+  max-width: 46ch;
+  margin: 0 auto 18px;
+  font-size: 0.92rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line-soft);
+  background: var(--bg-subtle);
+  padding: 18px 0;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.footer-brand, .footer-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Toast Notifications */
+.toast-container {
+  position: fixed;
+  top: 84px;
+  right: 20px;
+  z-index: 300;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 240px;
+  max-width: 360px;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 11px 15px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  animation: toastIn 200ms ease;
+}
+
+.toast--success {
+  background: var(--emerald);
+}
+
+.toast--error {
+  background: var(--danger);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .hero-card {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cost-spectrum {
+    grid-column: 1 / -1;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .portal-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .site-header {
+    height: auto;
+    padding: 10px 0;
+  }
+
+  .header-inner {
+    flex-wrap: wrap;
+  }
+
+  .primary-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    justify-content: space-between;
+  }
+
+  .bramanas-grid,
+  .booking-grid,
+  .form-grid,
+  .service-picker-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-card {
+    padding: 22px 18px;
+  }
+
+  .category-banner {
+    padding: 18px;
+  }
+
+  .form-card {
+    padding: 18px;
+  }
+
+  .service-pick-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .header-actions .btn--sm {
+    font-size: 0.78rem;
+    padding: 6px 10px;
+  }
+
+  .brand-tagline {
+    display: none;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brand-home-btn" aria-label="VedaSetu Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="36" height="36" rx="10" fill="url(#vs-grad)" />
+            <path d="M18 7.5C19.6 10.6 21.8 12.6 21.8 15.2C21.8 17.3 20.1 19 18 19C15.9 19 14.2 17.3 14.2 15.2C14.2 12.6 16.4 10.6 18 7.5Z" fill="#FFF7E6"/>
+            <path d="M9.5 21.5C11.8 24.7 14.8 26.2 18 26.2C21.2 26.2 24.2 24.7 26.5 21.5C23.5 21.9 21 21.4 18 20.2C15 21.4 12.5 21.9 9.5 21.5Z" fill="#FFDFA3"/>
+            <path d="M11 28H25" stroke="#FFF7E6" stroke-width="1.8" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="vs-grad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#9A2620"/>
+                <stop offset="1" stop-color="#C8741A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">VedaSetu</span>
+          <span class="brand-tagline">Pooja &amp; Ritual Booking</span>
+        </span>
+      </button>
+
+      <nav class="primary-nav" aria-label="Main navigation">
+        <button type="button" class="nav-btn is-active" data-view="explore">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h6v6H4V6zm10 0h6v6h-6V6zM4 16h6v4H4v-4zm10 0h6v4h-6v-4z"/></svg>
+          <span>Explore Poojas</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="my-bookings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3m10-3v3M4 9h16M5 5h14a1 1 0 0 1 1 1v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a1 1 0 0 1 1-1zm3 8h3m-3 4h6"/></svg>
+          <span>My Bookings</span>
+          <span class="nav-badge" id="my-bookings-count">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="bramana-portal">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-7 17v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/></svg>
+          <span>Bramana Portal</span>
+          <span class="nav-badge nav-badge--accent" id="bramana-pending-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--outline btn--sm" id="header-register-btn">
+          + Register as Bramana
+        </button>
+        <button type="button" class="icon-btn" id="privacy-info-btn" title="How privacy works" aria-label="How privacy works">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3zm0 5.5v4m0 3.2h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Region -->
+  <main id="main-content" class="main-content">
+    <!-- View 1: Explore Poojas (Categories Grid) -->
+    <section id="view-explore" class="view is-active" aria-label="Explore Pooja Categories"></section>
+
+    <!-- View 2: Selected Category (Bramanas STRICTLY in this category) -->
+    <section id="view-category" class="view" aria-label="Category Bramana Listings"></section>
+
+    <!-- View 3: Booker's My Bookings -->
+    <section id="view-my-bookings" class="view" aria-label="My Bookings"></section>
+
+    <!-- View 4: Bramana Portal (Incoming Bookings, My Services & Pricing, Register New Bramana) -->
+    <section id="view-bramana-portal" class="view" aria-label="Bramana Portal"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>VedaSetu</strong>
+        <span>•</span>
+        <span>Dedicated platform for booking Bramanas by exact pooja category</span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="text-link" id="footer-privacy-btn">Privacy Model</button>
+        <span aria-hidden="true">•</span>
+        <button type="button" class="text-link" id="footer-reset-btn">Reset Demo Data</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Sticky Compare Tray (shown inside Category view when 1–3 Bramanas selected) -->
+  <div id="compare-tray" class="compare-tray" hidden aria-live="polite"></div>
+
+  <!-- Reusable Modal / Drawer Root -->
+  <div id="modal-root" class="modal-backdrop" hidden aria-modal="true" role="dialog">
+    <div class="modal-dialog" id="modal-dialog"></div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+/* VedaSetu — Seed Data & Strict Data Schema Helpers
+ *
+ * PRIVACY INVARIANT (strictly enforced):
+ * - Bramana records include `phone`, NEVER any location field
+ *   (no city, area, address, pincode, region, state, or coordinates).
+ * - Booker's `eventLocation` is stored ONLY on Booking records and displayed
+ *   exclusively to the booked Bramana (and echoed to the booker in My Bookings).
+ */
+
+(function (global) {
+  const POOJA_CATEGORIES = [
+    {
+      id: "griha-pravesh",
+      name: "Griha Pravesh",
+      sanskrit: "गृह प्रवेश",
+      tagline: "Housewarming, Punyahavachanam & Vastu Homa",
+      description:
+        "Sacred entry ritual performed before moving into a new home to purify the dwelling, invoke Lord Ganesha, Lakshmi, and Vastu Purusha for lasting prosperity.",
+      duration: "2.5 – 4 hrs",
+      samagriSummary: "Kalasha, mango leaves, navadhanya, homa kundam, pure ghee, flowers & fruits",
+      group: "Home & Vastu",
+      icon: "home",
+    },
+    {
+      id: "satyanarayana",
+      name: "Satyanarayana Pooja",
+      sanskrit: "सत्यनारायण पूजा",
+      tagline: "Vratam, Sacred Katha & Prasadam Offering",
+      description:
+        "Devotional pooja dedicated to Lord Vishnu in his Satyanarayana form, commonly observed for gratitude, milestones, Purnima, or new beginnings.",
+      duration: "1.5 – 2 hrs",
+      samagriSummary: "Peetha, betel leaves, turmeric-kumkum, suji halwa prasadam, kalasha & tulasi",
+      group: "Devotional",
+      icon: "lotus",
+    },
+    {
+      id: "ganapathi-homam",
+      name: "Ganapathi Homam",
+      sanskrit: "गणपति होमम्",
+      tagline: "Obstacle Removal & Auspicious Starts",
+      description:
+        "Fire ritual invoking Maha Ganapathi before new ventures, exams, construction, weddings, or important life milestones to bless the path ahead.",
+      duration: "1.5 – 2.5 hrs",
+      samagriSummary: "Modak/appam, durva grass, coconut, red hibiscus, pure ghee & samidha",
+      group: "Homam & Shanti",
+      icon: "flame",
+    },
+    {
+      id: "vivaha",
+      name: "Vivaha / Wedding",
+      sanskrit: "विवाह संस्कार",
+      tagline: "Traditional Vedic Marriage Ceremony",
+      description:
+        "Complete Vedic wedding ceremony conducted with clear mantra explanation covering Kanyadanam, Mangalya Dharana, Saptapadi, and Ashirvadam.",
+      duration: "4 – 6 hrs",
+      samagriSummary: "Mangalsutra, garlands, laja (puffed rice), ghee, coconut, sacred thread & homa set",
+      group: "Life Samskaras",
+      icon: "rings",
+    },
+    {
+      id: "namakarana",
+      name: "Namakarana",
+      sanskrit: "नामकरणम्",
+      tagline: "Baby Naming & Cradle Blessing Ceremony",
+      description:
+        "Joyous samskara welcoming a newborn with Punyahavachanam, planetary blessing, rice-plate naming, and elders' benedictions.",
+      duration: "1 – 1.5 hrs",
+      samagriSummary: "Raw rice tray, gold ring, betel leaves, fruits, sandalwood & cradle flowers",
+      group: "Life Samskaras",
+      icon: "baby",
+    },
+    {
+      id: "navagraha-shanti",
+      name: "Navagraha Shanti",
+      sanskrit: "नवग्रह शान्ति",
+      tagline: "Planetary Harmony & Nine-Planet Homa",
+      description:
+        "Soothing Vedic homam appeasing all nine planetary deities to balance doshas, ease challenging transits, and bring mental peace.",
+      duration: "2.5 – 3.5 hrs",
+      samagriSummary: "Nine navadhanyas, nine colored vastras, specific samidha sticks, ghee & flowers",
+      group: "Homam & Shanti",
+      icon: "planets",
+    },
+    {
+      id: "rudrabhishekam",
+      name: "Rudrabhishekam",
+      sanskrit: "रुद्राभिषेकम्",
+      tagline: "Sri Rudram Chanting & Shiva Abhishekam",
+      description:
+        "Sacred chanting of Sri Rudram (Namakam & Chamakam) accompanied by ritual abhishekam to Shiva Lingam for health, peace, and spiritual upliftment.",
+      duration: "1.5 – 2.5 hrs",
+      samagriSummary: "Bilva leaves, raw milk, curd, honey, vibhuti, tender coconut & rudraksha",
+      group: "Devotional",
+      icon: "trishul",
+    },
+    {
+      id: "upanayana",
+      name: "Upanayana",
+      sanskrit: "उपनयनम्",
+      tagline: "Sacred Thread & Gayatri Upadesha",
+      description:
+        "Traditional coming-of-age ceremony bestowing the Yagnopavita (sacred thread), Brahmopadesha (Gayatri mantra), and Bhikshacharya.",
+      duration: "4 – 6 hrs",
+      samagriSummary: "Yagnopavita, dhoti, palasha danda, homa samidha, ghee & darbha grass",
+      group: "Life Samskaras",
+      icon: "sun",
+    },
+    {
+      id: "shraddha",
+      name: "Shraddha / Pitru Karya",
+      sanskrit: "श्राद्ध / पितृ कार्य",
+      tagline: "Annual Ancestral Rites & Tharpanam",
+      description:
+        "Solemn, respectful Vedic rites performed in remembrance of departed ancestors, conducted strictly as per family tradition and lineage.",
+      duration: "2 – 3 hrs",
+      samagriSummary: "Black sesame (til), darbha grass, raw rice, banana leaves & brass vessels",
+      group: "Ancestral Rites",
+      icon: "lamp",
+    },
+    {
+      id: "ayushya-homam",
+      name: "Ayushya Homam",
+      sanskrit: "आयुष्य होमम्",
+      tagline: "Birthday Longevity & Health Ritual",
+      description:
+        "Auspicious homam performed on a child's first birthday or annual janma nakshatra to pray for long life, vitality, and protection.",
+      duration: "1.5 – 2 hrs",
+      samagriSummary: "Cooked rice-ghee, sesame, kalasha, flowers, fruits & homa firewood",
+      group: "Homam & Shanti",
+      icon: "kalasha",
+    },
+    {
+      id: "vehicle-pooja",
+      name: "Vehicle / Business Pooja",
+      sanskrit: "वाहन / व्यापार पूजा",
+      tagline: "New Car, Bike, Shop or Office Opening",
+      description:
+        "Quick and auspicious Ganesha-Lakshmi aradhana for safe journeys on a new vehicle or prosperous launch of a shop, office, or studio.",
+      duration: "45 min – 1.5 hrs",
+      samagriSummary: "Lemons, marigold garland, coconut, camphor, incense & turmeric-kumkum",
+      group: "Home & Vastu",
+      icon: "star",
+    },
+    {
+      id: "vastu-shanti",
+      name: "Vastu Shanti",
+      sanskrit: "वास्तु शान्ति",
+      tagline: "Home Harmony & Directional Balance",
+      description:
+        "Dedicated Vedic pacification ceremony performed after renovations or to correct directional imbalances and invite positive energy.",
+      duration: "2.5 – 3.5 hrs",
+      samagriSummary: "Copper kalasha, navaratna, vastu pratima, homa dravya & sacred grains",
+      group: "Home & Vastu",
+      icon: "compass",
+    },
+  ];
+
+  // NOTE: Zero location fields exist on any Bramana object.
+  // Each Bramana is visible ONLY under the categoryIds listed in their `services`.
+  const SEED_BRAMANAS = [
+    {
+      id: "br-01",
+      name: "Acharya Raghavendra Shastri",
+      title: "Acharya",
+      phone: "+91 98450 11204",
+      experienceYears: 22,
+      languages: ["Sanskrit", "Kannada", "Telugu", "English"],
+      sampradaya: "Krishna Yajurveda (Smartha)",
+      bio: "Trained at Sringeri Pathashala with two decades of experience conducting Griha Pravesh, Vastu Shanti, and complete Vedic weddings with step-by-step explanations for families.",
+      samagriIncluded: false,
+      rating: 4.9,
+      completedCount: 640,
+      verified: true,
+      createdAt: "2026-01-12T09:00:00Z",
+      services: [
+        { categoryId: "griha-pravesh", expectedAmount: 4500, durationNote: "3 – 3.5 hrs" },
+        { categoryId: "vastu-shanti", expectedAmount: 5500, durationNote: "3 hrs" },
+        { categoryId: "vivaha", expectedAmount: 15000, durationNote: "Full ceremony" },
+        { categoryId: "upanayana", expectedAmount: 11000, durationNote: "Full morning" },
+      ],
+    },
+    {
+      id: "br-02",
+      name: "Pandit Narayan Bhat",
+      title: "Pandit",
+      phone: "+91 94481 22719",
+      experienceYears: 9,
+      languages: ["Sanskrit", "Kannada", "Hindi"],
+      sampradaya: "Rigveda (Madhwa)",
+      bio: "Calm, punctual priest popular with young families for clear chanting, simple arrangements, and budget-friendly dakshina options.",
+      samagriIncluded: false,
+      rating: 4.7,
+      completedCount: 215,
+      verified: true,
+      createdAt: "2026-02-05T10:30:00Z",
+      services: [
+        { categoryId: "griha-pravesh", expectedAmount: 2500, durationNote: "2.5 hrs" },
+        { categoryId: "satyanarayana", expectedAmount: 1800, durationNote: "1.5 hrs" },
+        { categoryId: "namakarana", expectedAmount: 1600, durationNote: "1 hr" },
+        { categoryId: "vehicle-pooja", expectedAmount: 900, durationNote: "45 min" },
+      ],
+    },
+    {
+      id: "br-03",
+      name: "Veda Murthy Sundararaman Sastri",
+      title: "Ghanapathi",
+      phone: "+91 98401 33982",
+      experienceYears: 28,
+      languages: ["Sanskrit", "Tamil", "English"],
+      sampradaya: "Yajurveda (Iyer Vadama)",
+      bio: "Senior scholar specializing in Homams, Upanayana, Griha Pravesh, and Ayushya Homam. Brings complete pooja samagri on request so hosts stay stress-free.",
+      samagriIncluded: true,
+      rating: 5.0,
+      completedCount: 920,
+      verified: true,
+      createdAt: "2025-11-18T08:15:00Z",
+      services: [
+        { categoryId: "griha-pravesh", expectedAmount: 6800, durationNote: "3.5 hrs (samagri incl.)" },
+        { categoryId: "ganapathi-homam", expectedAmount: 4800, durationNote: "2 hrs (samagri incl.)" },
+        { categoryId: "ayushya-homam", expectedAmount: 5200, durationNote: "2 hrs (samagri incl.)" },
+        { categoryId: "upanayana", expectedAmount: 14500, durationNote: "Full day (samagri incl.)" },
+      ],
+    },
+    {
+      id: "br-04",
+      name: "Pandit Rameshwar Tiwari",
+      title: "Pandit",
+      phone: "+91 98112 44807",
+      experienceYears: 14,
+      languages: ["Sanskrit", "Hindi", "English"],
+      sampradaya: "Shukla Yajurveda (Kanyakubja)",
+      bio: "Known for heartfelt Satyanarayana Katha narrations in Hindi and English, plus auspicious Griha Pravesh, Navagraha Shanti, and business openings.",
+      samagriIncluded: true,
+      rating: 4.8,
+      completedCount: 410,
+      verified: true,
+      createdAt: "2026-03-02T11:00:00Z",
+      services: [
+        { categoryId: "satyanarayana", expectedAmount: 3100, durationNote: "2 hrs (samagri incl.)" },
+        { categoryId: "griha-pravesh", expectedAmount: 5100, durationNote: "3 hrs (samagri incl.)" },
+        { categoryId: "navagraha-shanti", expectedAmount: 4900, durationNote: "3 hrs (samagri incl.)" },
+        { categoryId: "vehicle-pooja", expectedAmount: 1500, durationNote: "1 hr (samagri incl.)" },
+      ],
+    },
+    {
+      id: "br-05",
+      name: "Sastri Venkata Subba Rao",
+      title: "Purohit",
+      phone: "+91 98490 55163",
+      experienceYears: 17,
+      languages: ["Sanskrit", "Telugu", "English"],
+      sampradaya: "Krishna Yajurveda (Vaidiki)",
+      bio: "Experienced family purohit guiding households through Satyanarayana Vratam, Namakarana, Rudrabhishekam, and solemn Pitru Karya rites with full authenticity.",
+      samagriIncluded: false,
+      rating: 4.8,
+      completedCount: 530,
+      verified: true,
+      createdAt: "2026-01-28T07:45:00Z",
+      services: [
+        { categoryId: "satyanarayana", expectedAmount: 2400, durationNote: "1.5 hrs" },
+        { categoryId: "namakarana", expectedAmount: 2200, durationNote: "1.5 hrs" },
+        { categoryId: "rudrabhishekam", expectedAmount: 2800, durationNote: "2 hrs" },
+        { categoryId: "shraddha", expectedAmount: 3500, durationNote: "2.5 hrs" },
+      ],
+    },
+    {
+      id: "br-06",
+      name: "Acharya Devendra Joshi",
+      title: "Acharya",
+      phone: "+91 97650 66240",
+      experienceYears: 19,
+      languages: ["Sanskrit", "Marathi", "Hindi", "English"],
+      sampradaya: "Rigveda (Deshastha)",
+      bio: "Conducts Vedic weddings, Vastu Shanti, Navagraha Shanti, and Shraddha rituals with deep reverence and clear English summaries for younger generations.",
+      samagriIncluded: false,
+      rating: 4.9,
+      completedCount: 580,
+      verified: true,
+      createdAt: "2025-12-10T12:20:00Z",
+      services: [
+        { categoryId: "vivaha", expectedAmount: 12500, durationNote: "4.5 hrs" },
+        { categoryId: "vastu-shanti", expectedAmount: 4200, durationNote: "3 hrs" },
+        { categoryId: "navagraha-shanti", expectedAmount: 3800, durationNote: "2.5 hrs" },
+        { categoryId: "shraddha", expectedAmount: 2900, durationNote: "2 hrs" },
+      ],
+    },
+    {
+      id: "br-07",
+      name: "Purohit Karthikeya Sharma",
+      title: "Purohit",
+      phone: "+91 99002 77815",
+      experienceYears: 6,
+      languages: ["Sanskrit", "Kannada", "Tamil", "English"],
+      sampradaya: "Krishna Yajurveda (Smartha)",
+      bio: "Approachable young scholar providing affordable, well-organized home poojas — shares a neat checklist before arrival and always arrives early.",
+      samagriIncluded: false,
+      rating: 4.6,
+      completedCount: 145,
+      verified: true,
+      createdAt: "2026-04-14T15:10:00Z",
+      services: [
+        { categoryId: "ganapathi-homam", expectedAmount: 2100, durationNote: "1.5 hrs" },
+        { categoryId: "ayushya-homam", expectedAmount: 2200, durationNote: "1.5 hrs" },
+        { categoryId: "vehicle-pooja", expectedAmount: 800, durationNote: "45 min" },
+        { categoryId: "rudrabhishekam", expectedAmount: 1900, durationNote: "1.5 hrs" },
+      ],
+    },
+    {
+      id: "br-08",
+      name: "Pandit Maheshwar Upadhyay",
+      title: "Pandit",
+      phone: "+91 98201 88394",
+      experienceYears: 25,
+      languages: ["Sanskrit", "Hindi", "Gujarati"],
+      sampradaya: "Samaveda (Shrimali)",
+      bio: "Veteran ceremonial priest for grand Vivaha weddings, Upanayana samskaras, and full Navagraha Shanti homams with rhythmic Samaveda chanting.",
+      samagriIncluded: true,
+      rating: 4.9,
+      completedCount: 770,
+      verified: true,
+      createdAt: "2025-10-08T09:30:00Z",
+      services: [
+        { categoryId: "vivaha", expectedAmount: 18500, durationNote: "Full wedding + samagri" },
+        { categoryId: "upanayana", expectedAmount: 12000, durationNote: "Full day + samagri" },
+        { categoryId: "navagraha-shanti", expectedAmount: 6200, durationNote: "3.5 hrs + samagri" },
+        { categoryId: "ganapathi-homam", expectedAmount: 3600, durationNote: "2 hrs + samagri" },
+      ],
+    },
+    {
+      id: "br-09",
+      name: "Sastri Ananthapadmanabha Iyer",
+      title: "Sastri",
+      phone: "+91 94440 99012",
+      experienceYears: 31,
+      languages: ["Sanskrit", "Tamil", "Malayalam"],
+      sampradaya: "Yajurveda (Apastamba)",
+      bio: "Deeply respected elder Sastri dedicated to traditional Shraddha/Pitru Karya, Rudrabhishekam, and Ayushya Homam strictly following Apastamba sutras.",
+      samagriIncluded: false,
+      rating: 5.0,
+      completedCount: 1120,
+      verified: true,
+      createdAt: "2025-09-01T06:45:00Z",
+      services: [
+        { categoryId: "shraddha", expectedAmount: 4200, durationNote: "2.5 – 3 hrs" },
+        { categoryId: "rudrabhishekam", expectedAmount: 3600, durationNote: "2.5 hrs" },
+        { categoryId: "ayushya-homam", expectedAmount: 3900, durationNote: "2 hrs" },
+      ],
+    },
+    {
+      id: "br-10",
+      name: "Pandit Vishwanath Kulkarni",
+      title: "Pandit",
+      phone: "+91 98860 14628",
+      experienceYears: 12,
+      languages: ["Sanskrit", "Kannada", "Marathi", "Hindi"],
+      sampradaya: "Rigveda (Smartha)",
+      bio: "Balances crisp Vedic precision with warmth. Often booked for naming ceremonies, Satyanarayana Pooja, and office/vehicle inaugurations.",
+      samagriIncluded: true,
+      rating: 4.8,
+      completedCount: 318,
+      verified: true,
+      createdAt: "2026-02-22T14:00:00Z",
+      services: [
+        { categoryId: "namakarana", expectedAmount: 3200, durationNote: "1.5 hrs (samagri incl.)" },
+        { categoryId: "satyanarayana", expectedAmount: 2900, durationNote: "2 hrs (samagri incl.)" },
+        { categoryId: "vehicle-pooja", expectedAmount: 1300, durationNote: "1 hr (samagri incl.)" },
+        { categoryId: "vastu-shanti", expectedAmount: 3400, durationNote: "2.5 hrs (samagri incl.)" },
+      ],
+    },
+    {
+      id: "br-11",
+      name: "Acharya Srinivasa Murthy",
+      title: "Acharya",
+      phone: "+91 98440 27531",
+      experienceYears: 15,
+      languages: ["Sanskrit", "Telugu", "Kannada"],
+      sampradaya: "Krishna Yajurveda",
+      bio: "Specializes in Ganapathi Homam, Rudrabhishekam, Vastu Shanti, and Ayushya Homam with harmonious mantra recitation and serene pacing.",
+      samagriIncluded: false,
+      rating: 4.7,
+      completedCount: 365,
+      verified: true,
+      createdAt: "2026-03-19T08:50:00Z",
+      services: [
+        { categoryId: "ganapathi-homam", expectedAmount: 2900, durationNote: "2 hrs" },
+        { categoryId: "rudrabhishekam", expectedAmount: 2300, durationNote: "1.5 hrs" },
+        { categoryId: "vastu-shanti", expectedAmount: 4800, durationNote: "3 hrs" },
+        { categoryId: "ayushya-homam", expectedAmount: 3100, durationNote: "1.5 hrs" },
+      ],
+    },
+    {
+      id: "br-12",
+      name: "Pandit Harish Chandra Mishra",
+      title: "Pandit",
+      phone: "+91 97170 38495",
+      experienceYears: 11,
+      languages: ["Sanskrit", "Hindi", "English"],
+      sampradaya: "Shukla Yajurveda (Vajasaneyi)",
+      bio: "Known for clear scheduling, modest dakshina, and patient guidance for first-time hosts performing Namakarana, Shraddha, Navagraha, or Upanayana.",
+      samagriIncluded: false,
+      rating: 4.6,
+      completedCount: 240,
+      verified: true,
+      createdAt: "2026-05-03T13:15:00Z",
+      services: [
+        { categoryId: "namakarana", expectedAmount: 1900, durationNote: "1 hr" },
+        { categoryId: "navagraha-shanti", expectedAmount: 3100, durationNote: "2.5 hrs" },
+        { categoryId: "upanayana", expectedAmount: 8500, durationNote: "Half-day ceremony" },
+        { categoryId: "shraddha", expectedAmount: 2400, durationNote: "2 hrs" },
+      ],
+    },
+  ];
+
+  // Realistic initial bookings demonstrating that Booker's full event location
+  // is shared strictly with the booked Bramana so they can reach on time.
+  const SEED_BOOKINGS = [
+    {
+      id: "bk-1001",
+      categoryId: "griha-pravesh",
+      bramanaId: "br-01",
+      bookerName: "Prakash & Meera Nair",
+      bookerPhone: "+91 98451 60422",
+      eventDate: "2026-12-26",
+      eventTime: "07:15",
+      eventLocation: {
+        addressLine: "Flat 402, Lotus Residency, 14th Cross Road",
+        area: "Indiranagar",
+        city: "Bengaluru",
+        pincode: "560038",
+        landmark: "Opposite CMH Hospital Metro Gate 2",
+        mapUrl: "",
+      },
+      samagriPreference: "booker",
+      notes: "New apartment housewarming. Parents arriving at 6:45 AM; please let us know if kalasha size needs confirmation.",
+      expectedAmount: 4500,
+      status: "Confirmed",
+      createdAt: "2026-12-19T14:20:00Z",
+    },
+    {
+      id: "bk-1002",
+      categoryId: "satyanarayana",
+      bramanaId: "br-02",
+      bookerName: "Sandeep Deshmukh",
+      bookerPhone: "+91 99801 73910",
+      eventDate: "2026-12-28",
+      eventTime: "09:30",
+      eventLocation: {
+        addressLine: "No. 27, Shanti Nilaya, 3rd Main",
+        area: "Jayanagar 4th Block",
+        city: "Bengaluru",
+        pincode: "560011",
+        landmark: "Two streets behind Cool Joint Circle",
+        mapUrl: "",
+      },
+      samagriPreference: "booker",
+      notes: "Annual Purnima family Satyanarayana Vratam, about 18 guests.",
+      expectedAmount: 1800,
+      status: "Pending",
+      createdAt: "2026-12-20T18:05:00Z",
+    },
+    {
+      id: "bk-1003",
+      categoryId: "ganapathi-homam",
+      bramanaId: "br-03",
+      bookerName: "Kavitha Subramanian",
+      bookerPhone: "+91 98408 55209",
+      eventDate: "2026-12-30",
+      eventTime: "06:30",
+      eventLocation: {
+        addressLine: "Plot 12, Sri Sai Enclave, Luz Church Road",
+        area: "Mylapore",
+        city: "Chennai",
+        pincode: "600004",
+        landmark: "Near Nageswara Rao Park East Entrance",
+        mapUrl: "",
+      },
+      samagriPreference: "bramana",
+      notes: "Please bring complete homam samagri as discussed. Terrace has open shade for homa kundam.",
+      expectedAmount: 4800,
+      status: "Pending",
+      createdAt: "2026-12-21T09:10:00Z",
+    },
+  ];
+
+  const ALL_LANGUAGES = [
+    "Sanskrit",
+    "Kannada",
+    "Telugu",
+    "Tamil",
+    "Hindi",
+    "Marathi",
+    "Malayalam",
+    "Gujarati",
+    "English",
+  ];
+
+  // Structural privacy guard: guarantees no location fields are ever persisted on a Bramana
+  function sanitizeBramana(raw) {
+    return {
+      id: String(raw.id || ""),
+      name: String(raw.name || "").trim(),
+      title: String(raw.title || "Pandit").trim(),
+      phone: String(raw.phone || "").trim(),
+      experienceYears: Math.max(0, Number(raw.experienceYears) || 0),
+      languages: Array.isArray(raw.languages)
+        ? Array.from(new Set(raw.languages.map((l) => String(l).trim()).filter(Boolean)))
+        : [],
+      sampradaya: String(raw.sampradaya || "").trim(),
+      bio: String(raw.bio || "").trim(),
+      samagriIncluded: Boolean(raw.samagriIncluded),
+      rating: Number.isFinite(Number(raw.rating)) ? Number(raw.rating) : 4.8,
+      completedCount: Math.max(0, Number(raw.completedCount) || 0),
+      verified: Boolean(raw.verified),
+      createdAt: raw.createdAt || new Date().toISOString(),
+      services: Array.isArray(raw.services)
+        ? raw.services
+            .map((s) => ({
+              categoryId: String(s.categoryId || "").trim(),
+              expectedAmount: Math.max(0, Math.round(Number(s.expectedAmount) || 0)),
+              durationNote: String(s.durationNote || "").trim(),
+            }))
+            .filter((s) => s.categoryId && s.expectedAmount > 0)
+        : [],
+    };
+  }
+
+  global.VEDASETU_DATA = {
+    POOJA_CATEGORIES,
+    SEED_BRAMANAS,
+    SEED_BOOKINGS,
+    ALL_LANGUAGES,
+    sanitizeBramana,
+  };
+})(window);
+
+  </script>
+  <script>
+/* VedaSetu — Application Controller & UI Renderer
+ * Zero-dependency SPA compatible with file:// and http:// serving.
+ * State persists safely in localStorage.
+ */
+
+(function () {
+  "use strict";
+
+  const DATA = window.VEDASETU_DATA;
+  if (!DATA || !Array.isArray(DATA.POOJA_CATEGORIES) || !Array.isArray(DATA.SEED_BRAMANAS)) {
+    const main = document.getElementById("main-content");
+    if (main) {
+      main.innerHTML =
+        '<div class="container" style="padding:48px 22px;"><div class="empty-state"><h3>Could not load VedaSetu data</h3><p>Please keep <strong>index.html</strong>, <strong>data.js</strong>, <strong>styles.css</strong>, and <strong>app.js</strong> in the same folder and open <strong>index.html</strong> in Chrome, Edge, or Opera.</p></div></div>';
+    }
+    return;
+  }
+  const CATEGORIES = DATA.POOJA_CATEGORIES;
+  const ALL_LANGUAGES = DATA.ALL_LANGUAGES;
+  const sanitizeBramana = DATA.sanitizeBramana;
+
+  const STORAGE_KEY = "vedasetu_state_v1";
+
+  // ---------------------------------------------------------------------------
+  // State
+  // ---------------------------------------------------------------------------
+
+  const defaultState = () => ({
+    bramanas: DATA.SEED_BRAMANAS.map(sanitizeBramana),
+    bookings: DATA.SEED_BOOKINGS.map((b) => JSON.parse(JSON.stringify(b))),
+    activeBramanaId: DATA.SEED_BRAMANAS[0].id,
+  });
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed.bramanas) || !Array.isArray(parsed.bookings)) {
+        return defaultState();
+      }
+      const bramanas = parsed.bramanas.map(sanitizeBramana);
+      const activeId = bramanas.some((b) => b.id === parsed.activeBramanaId)
+        ? parsed.activeBramanaId
+        : bramanas[0]?.id || "";
+      return {
+        bramanas,
+        bookings: parsed.bookings,
+        activeBramanaId: activeId,
+      };
+    } catch (_err) {
+      return defaultState();
+    }
+  }
+
+  let store = loadState();
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
+    } catch (_err) {
+      // Ignore storage quota issues gracefully
+    }
+  }
+
+  // Transient UI state
+  const ui = {
+    view: "explore", // "explore" | "category" | "my-bookings" | "bramana-portal"
+    selectedCategoryId: null,
+    exploreQuery: "",
+    exploreGroup: "All",
+    catFilters: {
+      query: "",
+      sort: "price-asc",
+      maxBudget: null,
+      language: "All",
+      samagriOnly: false,
+    },
+    compareIds: [],
+    myBookingsFilter: "All",
+    portalTab: "incoming", // "incoming" | "services" | "register"
+    portalBookingsFilter: "All",
+  };
+
+  // ---------------------------------------------------------------------------
+  // Utilities & Security Helpers
+  // ---------------------------------------------------------------------------
+
+  function esc(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function formatINR(amount) {
+    const num = Math.round(Number(amount) || 0);
+    return "₹" + num.toLocaleString("en-IN");
+  }
+
+  function telHref(phone) {
+    const cleaned = String(phone || "").replace(/[^\d+]/g, "");
+    return "tel:" + cleaned;
+  }
+
+  function safeMapUrl(loc) {
+    const raw = String(loc.mapUrl || "").trim();
+    if (raw) {
+      try {
+        const parsed = new URL(raw);
+        if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+          return parsed.href;
+        }
+      } catch (_err) {
+        // Fallback to query URL
+      }
+    }
+    const query = [loc.addressLine, loc.area, loc.city, loc.pincode].filter(Boolean).join(", ");
+    return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(query);
+  }
+
+  function formatAddress(loc) {
+    const parts = [loc.addressLine, loc.area, loc.city].filter(Boolean);
+    let out = parts.join(", ");
+    if (loc.pincode) out += " - " + loc.pincode;
+    return out;
+  }
+
+  function formatDate(isoDate) {
+    if (!isoDate) return "—";
+    try {
+      const parts = isoDate.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return d.toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+      });
+    } catch (_err) {
+      return isoDate;
+    }
+  }
+
+  function formatTime(hhmm) {
+    if (!hhmm || !hhmm.includes(":")) return hhmm || "—";
+    const [hStr, mStr] = hhmm.split(":");
+    let h = Number(hStr);
+    const ampm = h >= 12 ? "PM" : "AM";
+    h = h % 12 || 12;
+    return `${h}:${mStr} ${ampm}`;
+  }
+
+  function getInitials(name) {
+    const words = String(name || "")
+      .replace(/\b(Acharya|Pandit|Purohit|Sastri|Veda Murthy|Ghanapathi)\b/gi, "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
+    if (!words.length) return "B";
+    if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+    return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+  }
+
+  function getCategory(id) {
+    return CATEGORIES.find((c) => c.id === id) || null;
+  }
+
+  function getBramana(id) {
+    return store.bramanas.find((b) => b.id === id) || null;
+  }
+
+  // Strict category matching: ONLY Bramanas who explicitly registered for `categoryId`
+  function getCategoryEntries(categoryId) {
+    const entries = [];
+    for (const bramana of store.bramanas) {
+      const service = bramana.services.find((s) => s.categoryId === categoryId);
+      if (service) {
+        entries.push({ bramana, service, amount: service.expectedAmount });
+      }
+    }
+    return entries;
+  }
+
+  function getCategoryStats(categoryId) {
+    const entries = getCategoryEntries(categoryId);
+    if (!entries.length) {
+      return { count: 0, min: 0, max: 0, avg: 0, entries };
+    }
+    const amounts = entries.map((e) => e.amount);
+    const min = Math.min(...amounts);
+    const max = Math.max(...amounts);
+    const avg = Math.round(amounts.reduce((a, b) => a + b, 0) / amounts.length);
+    return { count: entries.length, min, max, avg, entries };
+  }
+
+  function getPriceTier(amount, stats) {
+    if (stats.count <= 1 || stats.min === stats.max) {
+      return { label: "Standard", cls: "price-tier--mid" };
+    }
+    if (amount === stats.min) {
+      return { label: "Lowest Cost", cls: "price-tier--low" };
+    }
+    if (amount <= stats.avg) {
+      return { label: "Value", cls: "price-tier--mid" };
+    }
+    return { label: "Premium", cls: "price-tier--high" };
+  }
+
+  function todayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function copyToClipboard(text, label) {
+    const fallback = () => {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(`${label} copied`, "success");
+      } catch (_err) {
+        showToast("Could not copy automatically", "error");
+      }
+      document.body.removeChild(ta);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(
+        () => showToast(`${label} copied`, "success"),
+        fallback
+      );
+    } else {
+      fallback();
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Inline SVG Icons
+  // ---------------------------------------------------------------------------
+
+  function iconSvg(name, cls = "icon") {
+    const paths = {
+      search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+      phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1.9z"/>',
+      copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>',
+      shield: '<path d="M12 3l7 3v5c0 4.8-3 8.8-7 10-4-1.2-7-5.2-7-10V6l7-3z"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      pin: '<path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+      pinOff: '<path d="M12 21s-7-5.6-7-11a7 7 0 0 1 12-4.8M3 3l18 18"/><path d="M18.6 12.2c-.8 2.9-3.1 5.8-6.6 8.8"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      calendar: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4m8-4v4M3 10h18"/>',
+      star: '<path d="M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8 6.2 20.9l1.1-6.5L2.6 9.8l6.5-.9L12 3z"/>',
+      arrowLeft: '<path d="M19 12H5m6-6l-6 6 6 6"/>',
+      external: '<path d="M14 4h6v6M10 14L20 4M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/>',
+      close: '<path d="M18 6L6 18M6 6l12 12"/>',
+      users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+      award: '<circle cx="12" cy="8" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 16v-4m0-4h.01"/>',
+      xCircle: '<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6m0-6l6 6"/>',
+      // Ritual category icons
+      home: '<path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/>',
+      lotus: '<path d="M12 4c2.2 3.4 3.4 6.2 3.4 8.6 0 2.1-1.5 3.8-3.4 3.8s-3.4-1.7-3.4-3.8C8.6 10.2 9.8 7.4 12 4z"/><path d="M5 13.5c2.2.8 4.4 2.4 7 4.7 2.6-2.3 4.8-3.9 7-4.7 0 4.3-3.1 7.2-7 7.2s-7-2.9-7-7.2z"/>',
+      flame: '<path d="M12 22c4 0 7-2.8 7-6.8 0-3.3-2-5.7-3.7-7.4.1 1.8-.8 3-2 3.4.3-3.2-1.2-6.1-3.3-8.2-.2 3.7-2.1 5.6-3.4 7.7C5.5 12.4 5 13.8 5 15.2 5 19.2 8 22 12 22z"/>',
+      rings: '<circle cx="9.5" cy="13.5" r="5.5"/><circle cx="15" cy="10.5" r="5.5"/>',
+      baby: '<circle cx="12" cy="10" r="6"/><path d="M10 9.5h.01M14 9.5h.01M9.5 13a3 3 0 0 0 5 0M12 4c1.2 0 2 .8 2 1.5"/>',
+      planets: '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="18.5" cy="7.5" r="1.2"/>',
+      trishul: '<path d="M12 3v18M7 6v3a5 5 0 0 0 10 0V6M9 17h6"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4l1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      lamp: '<path d="M12 4c1.4 2.1 2.2 3.6 2.2 5a2.2 2.2 0 0 1-4.4 0c0-1.4.8-2.9 2.2-5z"/><path d="M4 13.5c2 4.5 5 6 8 6s6-1.5 8-6H4z"/>',
+      kalasha: '<path d="M8 9h8l1.6 3.2A6.5 6.5 0 0 1 12 21a6.5 6.5 0 0 1-5.6-8.8L8 9z"/><path d="M12 3c-2.2 1.4-3.2 3.3-3.2 6h6.4c0-2.7-1-4.6-3.2-6z"/>',
+      compass: '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2.1 4.9-4.9 2.1 2.1-4.9 4.9-2.1z"/>',
+      plus: '<path d="M12 5v14M5 12h14"/>',
+      trash: '<path d="M3 6h18M8 6V4h8v2m-9 0l1 14h8l1-14"/>',
+    };
+    return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || paths.star}</svg>`;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Toast Notifications
+  // ---------------------------------------------------------------------------
+
+  function showToast(message, type = "default") {
+    const container = document.getElementById("toast-container");
+    const el = document.createElement("div");
+    el.className = "toast" + (type !== "default" ? ` toast--${type}` : "");
+    el.innerHTML = `<span>${esc(message)}</span>`;
+    container.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = "0";
+      el.style.transform = "translateX(12px)";
+      el.style.transition = "all 180ms ease";
+      setTimeout(() => el.remove(), 200);
+    }, 3200);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Navigation & Badges
+  // ---------------------------------------------------------------------------
+
+  function updateHeaderBadges() {
+    const myCount = document.getElementById("my-bookings-count");
+    myCount.textContent = String(store.bookings.length);
+
+    const pendingForActive = store.bookings.filter(
+      (b) => b.bramanaId === store.activeBramanaId && b.status === "Pending"
+    ).length;
+    const pendingBadge = document.getElementById("bramana-pending-count");
+    if (pendingForActive > 0) {
+      pendingBadge.hidden = false;
+      pendingBadge.textContent = String(pendingForActive);
+    } else {
+      pendingBadge.hidden = true;
+    }
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      const target = btn.getAttribute("data-view");
+      const active =
+        target === ui.view || (target === "explore" && ui.view === "category");
+      btn.classList.toggle("is-active", active);
+    });
+  }
+
+  function navigate(view, options = {}) {
+    if (view === "category" && options.categoryId) {
+      if (ui.selectedCategoryId !== options.categoryId) {
+        ui.compareIds = [];
+        ui.catFilters = {
+          query: "",
+          sort: "price-asc",
+          maxBudget: null,
+          language: "All",
+          samagriOnly: false,
+        };
+      }
+      ui.selectedCategoryId = options.categoryId;
+    } else if (view !== "category") {
+      ui.compareIds = [];
+    }
+
+    if (options.portalTab) {
+      ui.portalTab = options.portalTab;
+    }
+    if (options.activeBramanaId && getBramana(options.activeBramanaId)) {
+      store.activeBramanaId = options.activeBramanaId;
+      saveState();
+    }
+
+    ui.view = view;
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ---------------------------------------------------------------------------
+  // View 1: Explore Poojas
+  // ---------------------------------------------------------------------------
+
+  function renderExplore() {
+    const section = document.getElementById("view-explore");
+    const groups = ["All", "Home & Vastu", "Homam & Shanti", "Life Samskaras", "Devotional", "Ancestral Rites"];
+
+    const q = ui.exploreQuery.trim().toLowerCase();
+    const filteredCategories = CATEGORIES.filter((cat) => {
+      const matchesGroup = ui.exploreGroup === "All" || cat.group === ui.exploreGroup;
+      if (!matchesGroup) return false;
+      if (!q) return true;
+      return (
+        cat.name.toLowerCase().includes(q) ||
+        cat.tagline.toLowerCase().includes(q) ||
+        cat.description.toLowerCase().includes(q) ||
+        cat.group.toLowerCase().includes(q)
+      );
+    });
+
+    const totalBramanas = store.bramanas.length;
+    const totalRegistrations = store.bramanas.reduce((acc, b) => acc + b.services.length, 0);
+
+    section.innerHTML = `
+      <div class="container">
+        <div class="hero">
+          <div class="hero-card">
+            <div>
+              <span class="hero-eyebrow">${iconSvg("shield", "icon icon--sm")} Verified Vedic Ritual Booking</span>
+              <h1>Book Bramanas for Every Sacred Pooja &amp; Function</h1>
+              <p class="hero-subtitle">
+                Choose your exact pooja category to browse only the Bramanas who perform it, compare
+                transparent expected dakshina across varying costs, and call priests directly.
+              </p>
+              <div class="hero-search-row">
+                <div class="search-box">
+                  ${iconSvg("search", "icon")}
+                  <input
+                    id="explore-search-input"
+                    type="search"
+                    class="search-input"
+                    placeholder="Search pooja (Griha Pravesh, Homam, Wedding)…"
+                    value="${esc(ui.exploreQuery)}"
+                  />
+                </div>
+                <button type="button" class="btn btn--primary" id="hero-register-cta">
+                  ${iconSvg("plus", "icon icon--sm")} Register as Bramana
+                </button>
+              </div>
+            </div>
+
+            <div class="hero-privacy-panel">
+              <div class="privacy-panel-title">
+                <span>Built-In Privacy Rules</span>
+                <button type="button" class="text-link" id="hero-privacy-link">Details</button>
+              </div>
+              <ul class="privacy-rule-list">
+                <li class="privacy-rule-item">
+                  <span class="rule-dot rule-dot--yes">${iconSvg("phone", "icon icon--sm")}</span>
+                  <span><strong>Bramana phone number</strong> is visible so bookers can confirm rituals directly.</span>
+                </li>
+                <li class="privacy-rule-item">
+                  <span class="rule-dot rule-dot--no">${iconSvg("lock", "icon icon--sm")}</span>
+                  <span><strong>Bramana location</strong> is never collected or displayed anywhere on the app.</span>
+                </li>
+                <li class="privacy-rule-item">
+                  <span class="rule-dot rule-dot--gold">${iconSvg("pin", "icon icon--sm")}</span>
+                  <span><strong>Booker's event location</strong> is shared only with the booked Bramana to arrive on time.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div>
+            <h2>Browse by Pooja Category</h2>
+            <p class="section-subtitle">
+              ${CATEGORIES.length} distinct categories • ${totalBramanas} registered Bramanas (${totalRegistrations} category listings)
+            </p>
+          </div>
+          <div class="chip-row" role="tablist" aria-label="Filter categories by group">
+            ${groups
+              .map(
+                (g) => `
+              <button type="button" class="chip ${ui.exploreGroup === g ? "is-active" : ""}" data-group="${esc(g)}">
+                ${esc(g)}
+              </button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          filteredCategories.length
+            ? `<div class="categories-grid">
+              ${filteredCategories
+                .map((cat) => {
+                  const stats = getCategoryStats(cat.id);
+                  const priceText =
+                    stats.count === 0
+                      ? "No priests yet"
+                      : stats.min === stats.max
+                      ? formatINR(stats.min)
+                      : `${formatINR(stats.min)} – ${formatINR(stats.max)}`;
+                  return `
+                  <button type="button" class="category-card" data-open-category="${esc(cat.id)}">
+                    <div class="category-card-top">
+                      <span class="category-emblem">${iconSvg(cat.icon, "icon icon--lg")}</span>
+                      <span class="category-group-pill">${esc(cat.group)}</span>
+                    </div>
+                    <h3>${esc(cat.name)}</h3>
+                    <div class="category-sanskrit">${esc(cat.sanskrit)} • ${esc(cat.duration)}</div>
+                    <p class="category-tagline">${esc(cat.tagline)}</p>
+                    <div class="category-meta-bar">
+                      <div class="category-price-range">
+                        <span class="category-price-label">Expected Dakshina</span>
+                        <span class="category-price-value">${esc(priceText)}</span>
+                      </div>
+                      <span class="category-count-pill ${stats.count === 0 ? "category-count-pill--empty" : ""}">
+                        ${stats.count} ${stats.count === 1 ? "Bramana" : "Bramanas"}
+                      </span>
+                    </div>
+                  </button>`;
+                })
+                .join("")}
+            </div>`
+            : `<div class="empty-state">
+                ${iconSvg("search", "icon icon--lg")}
+                <h3>No matching pooja categories</h3>
+                <p>Try another keyword or reset the group filter to see all ritual categories.</p>
+                <button type="button" class="btn btn--outline" id="clear-explore-filter-btn">Show All Categories</button>
+              </div>`
+        }
+      </div>
+    `;
+
+    // Bind events
+    const searchInput = document.getElementById("explore-search-input");
+    searchInput.addEventListener("input", (e) => {
+      ui.exploreQuery = e.target.value;
+      const pos = e.target.selectionStart;
+      renderExplore();
+      const refreshed = document.getElementById("explore-search-input");
+      refreshed.focus();
+      refreshed.setSelectionRange(pos, pos);
+    });
+
+    section.querySelectorAll("[data-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.exploreGroup = btn.getAttribute("data-group");
+        renderExplore();
+      });
+    });
+
+    section.querySelectorAll("[data-open-category]").forEach((card) => {
+      card.addEventListener("click", () => {
+        navigate("category", { categoryId: card.getAttribute("data-open-category") });
+      });
+    });
+
+    const clearBtn = document.getElementById("clear-explore-filter-btn");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", () => {
+        ui.exploreQuery = "";
+        ui.exploreGroup = "All";
+        renderExplore();
+      });
+    }
+
+    document.getElementById("hero-register-cta").addEventListener("click", () => {
+      navigate("bramana-portal", { portalTab: "register" });
+    });
+
+    document.getElementById("hero-privacy-link").addEventListener("click", openPrivacyModal);
+  }
+
+  // ---------------------------------------------------------------------------
+  // View 2: Selected Category (Strict Category Separation + Cost Comparison)
+  // ---------------------------------------------------------------------------
+
+  function renderCategoryView() {
+    const section = document.getElementById("view-category");
+    const cat = getCategory(ui.selectedCategoryId);
+    if (!cat) {
+      navigate("explore");
+      return;
+    }
+
+    const stats = getCategoryStats(cat.id);
+    const availableLanguages = Array.from(
+      new Set(stats.entries.flatMap((e) => e.bramana.languages))
+    ).sort();
+
+    // Ensure default budget ceiling equals max
+    if (ui.catFilters.maxBudget === null || ui.catFilters.maxBudget > stats.max || ui.catFilters.maxBudget < stats.min) {
+      ui.catFilters.maxBudget = stats.max;
+    }
+
+    const q = ui.catFilters.query.trim().toLowerCase();
+    let visible = stats.entries.filter(({ bramana, amount }) => {
+      if (stats.count > 0 && amount > ui.catFilters.maxBudget) return false;
+      if (ui.catFilters.language !== "All" && !bramana.languages.includes(ui.catFilters.language)) {
+        return false;
+      }
+      if (ui.catFilters.samagriOnly && !bramana.samagriIncluded) return false;
+      if (q) {
+        const hit =
+          bramana.name.toLowerCase().includes(q) ||
+          bramana.phone.toLowerCase().includes(q) ||
+          bramana.sampradaya.toLowerCase().includes(q) ||
+          bramana.languages.some((l) => l.toLowerCase().includes(q));
+        if (!hit) return false;
+      }
+      return true;
+    });
+
+    visible.sort((a, b) => {
+      switch (ui.catFilters.sort) {
+        case "price-asc":
+          return a.amount - b.amount;
+        case "price-desc":
+          return b.amount - a.amount;
+        case "exp-desc":
+          return b.bramana.experienceYears - a.bramana.experienceYears;
+        case "rating-desc":
+          return b.bramana.rating - a.bramana.rating || a.amount - b.amount;
+        default:
+          return a.amount - b.amount;
+      }
+    });
+
+    // Clean any stale compare IDs that no longer belong to this category
+    ui.compareIds = ui.compareIds.filter((id) => stats.entries.some((e) => e.bramana.id === id));
+
+    const spectrumHtml =
+      stats.count > 1 && stats.max > stats.min
+        ? `<div class="cost-spectrum">
+            <div class="cost-spectrum-head">
+              <span>Cost Spread Across Priests (${esc(formatINR(stats.min))} – ${esc(formatINR(stats.max))})</span>
+              <span>Click dot to book</span>
+            </div>
+            <div class="spectrum-track">
+              ${stats.entries
+                .map((e) => {
+                  const pct = ((e.amount - stats.min) / (stats.max - stats.min)) * 100;
+                  const isLow = e.amount === stats.min;
+                  return `<button
+                    type="button"
+                    class="spectrum-dot ${isLow ? "spectrum-dot--low" : ""}"
+                    style="left: ${pct.toFixed(1)}%"
+                    title="${esc(e.bramana.name)} — ${esc(formatINR(e.amount))}"
+                    data-book-bramana="${esc(e.bramana.id)}"
+                    aria-label="Book ${esc(e.bramana.name)} for ${esc(formatINR(e.amount))}"
+                  ></button>`;
+                })
+                .join("")}
+            </div>
+          </div>`
+        : `<div class="cost-spectrum">
+            <div class="cost-spectrum-head"><span>Cost Spread</span></div>
+            <p class="field-hint">${
+              stats.count === 0
+                ? "Register as a Bramana in this category to appear here."
+                : "Add more Bramanas in this category to compare varying dakshina options."
+            }</p>
+          </div>`;
+
+    section.innerHTML = `
+      <div class="container">
+        <div class="breadcrumb">
+          <button type="button" class="breadcrumb-link" id="back-to-explore-btn">
+            ${iconSvg("arrowLeft", "icon icon--sm")} All Pooja Categories
+          </button>
+          <span aria-hidden="true">/</span>
+          <span>${esc(cat.name)}</span>
+        </div>
+
+        <div class="category-banner">
+          <div class="category-banner-main">
+            <div class="category-banner-left">
+              <span class="category-emblem">${iconSvg(cat.icon, "icon icon--lg")}</span>
+              <div>
+                <h1>${esc(cat.name)}</h1>
+                <div class="category-sanskrit">${esc(cat.sanskrit)} • ${esc(cat.group)} • Typical duration: ${esc(cat.duration)}</div>
+                <p class="category-banner-desc">${esc(cat.description)}</p>
+                <div class="category-banner-tags">
+                  <span class="info-tag info-tag--strict">
+                    ${iconSvg("check", "icon icon--sm")} Showing ONLY Bramanas registered for ${esc(cat.name)}
+                  </span>
+                  <span class="info-tag info-tag--privacy">
+                    ${iconSvg("lock", "icon icon--sm")} Phone visible • Bramana location private
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="btn btn--outline btn--sm" id="cat-register-btn">
+                + Offer ${esc(cat.name)}
+              </button>
+            </div>
+          </div>
+
+          <div class="cost-strip">
+            <div class="cost-stat">
+              <div class="cost-stat-label">Lowest Dakshina</div>
+              <div class="cost-stat-value cost-stat-value--low">${stats.count ? esc(formatINR(stats.min)) : "—"}</div>
+            </div>
+            <div class="cost-stat">
+              <div class="cost-stat-label">Average Cost</div>
+              <div class="cost-stat-value">${stats.count ? esc(formatINR(stats.avg)) : "—"}</div>
+            </div>
+            <div class="cost-stat">
+              <div class="cost-stat-label">Highest Dakshina</div>
+              <div class="cost-stat-value cost-stat-value--high">${stats.count ? esc(formatINR(stats.max)) : "—"}</div>
+            </div>
+            <div class="cost-stat">
+              <div class="cost-stat-label">Registered Here</div>
+              <div class="cost-stat-value">${stats.count} ${stats.count === 1 ? "Priest" : "Priests"}</div>
+            </div>
+            ${spectrumHtml}
+          </div>
+        </div>
+
+        ${
+          stats.count > 0
+            ? `
+          <div class="filter-toolbar">
+            <div class="filter-group" style="flex:1; min-width: 220px;">
+              <div class="search-box" style="min-width: 190px;">
+                ${iconSvg("search", "icon")}
+                <input
+                  id="cat-search-input"
+                  type="search"
+                  class="search-input"
+                  style="padding-top:8px; padding-bottom:8px;"
+                  placeholder="Search priest name or phone…"
+                  value="${esc(ui.catFilters.query)}"
+                />
+              </div>
+
+              <select id="cat-sort-select" class="select-input" aria-label="Sort Bramanas">
+                <option value="price-asc" ${ui.catFilters.sort === "price-asc" ? "selected" : ""}>Cost: Low to High</option>
+                <option value="price-desc" ${ui.catFilters.sort === "price-desc" ? "selected" : ""}>Cost: High to Low</option>
+                <option value="exp-desc" ${ui.catFilters.sort === "exp-desc" ? "selected" : ""}>Most Experienced</option>
+                <option value="rating-desc" ${ui.catFilters.sort === "rating-desc" ? "selected" : ""}>Highest Rated</option>
+              </select>
+
+              <select id="cat-lang-select" class="select-input" aria-label="Filter by language">
+                <option value="All">All Languages</option>
+                ${availableLanguages
+                  .map(
+                    (l) =>
+                      `<option value="${esc(l)}" ${ui.catFilters.language === l ? "selected" : ""}>${esc(l)}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+
+            <div class="filter-group">
+              ${
+                stats.max > stats.min
+                  ? `<label class="range-control">
+                      <span>Max: <strong id="cat-budget-label">${esc(formatINR(ui.catFilters.maxBudget))}</strong></span>
+                      <input
+                        id="cat-budget-range"
+                        type="range"
+                        min="${stats.min}"
+                        max="${stats.max}"
+                        step="100"
+                        value="${ui.catFilters.maxBudget}"
+                      />
+                    </label>`
+                  : ""
+              }
+              <button
+                type="button"
+                id="cat-samagri-toggle"
+                class="toggle-chip ${ui.catFilters.samagriOnly ? "is-active" : ""}"
+              >
+                ${ui.catFilters.samagriOnly ? iconSvg("check", "icon icon--sm") : ""} Samagri Included
+              </button>
+            </div>
+          </div>
+
+          ${
+            visible.length
+              ? `<div class="bramanas-grid">
+                  ${visible.map((entry) => renderBramanaCard(entry, cat, stats)).join("")}
+                </div>`
+              : `<div class="empty-state">
+                  ${iconSvg("search", "icon icon--lg")}
+                  <h3>No Bramanas match your current filters</h3>
+                  <p>Raise the maximum budget or clear language/samagri filters to view all ${stats.count} priests in ${esc(cat.name)}.</p>
+                  <button type="button" class="btn btn--outline" id="cat-reset-filters-btn">Reset Filters</button>
+                </div>`
+          }`
+            : `<div class="empty-state">
+                ${iconSvg("users", "icon icon--lg")}
+                <h3>No Bramanas registered for ${esc(cat.name)} yet</h3>
+                <p>Only priests who explicitly select this category appear here. Register a Bramana profile to offer ${esc(cat.name)}.</p>
+                <button type="button" class="btn btn--primary" id="empty-cat-register-btn">+ Register for ${esc(cat.name)}</button>
+              </div>`
+        }
+      </div>
+    `;
+
+    // Bind Category View Events
+    document.getElementById("back-to-explore-btn").addEventListener("click", () => navigate("explore"));
+    document.getElementById("cat-register-btn").addEventListener("click", () => {
+      navigate("bramana-portal", { portalTab: "register" });
+    });
+
+    const emptyReg = document.getElementById("empty-cat-register-btn");
+    if (emptyReg) {
+      emptyReg.addEventListener("click", () => navigate("bramana-portal", { portalTab: "register" }));
+    }
+
+    const searchInput = document.getElementById("cat-search-input");
+    if (searchInput) {
+      searchInput.addEventListener("input", (e) => {
+        ui.catFilters.query = e.target.value;
+        const pos = e.target.selectionStart;
+        renderCategoryView();
+        const refreshed = document.getElementById("cat-search-input");
+        refreshed.focus();
+        refreshed.setSelectionRange(pos, pos);
+      });
+    }
+
+    const sortSel = document.getElementById("cat-sort-select");
+    if (sortSel) {
+      sortSel.addEventListener("change", (e) => {
+        ui.catFilters.sort = e.target.value;
+        renderCategoryView();
+      });
+    }
+
+    const langSel = document.getElementById("cat-lang-select");
+    if (langSel) {
+      langSel.addEventListener("change", (e) => {
+        ui.catFilters.language = e.target.value;
+        renderCategoryView();
+      });
+    }
+
+    const budgetRange = document.getElementById("cat-budget-range");
+    if (budgetRange) {
+      budgetRange.addEventListener("input", (e) => {
+        const val = Number(e.target.value);
+        ui.catFilters.maxBudget = val;
+        const lbl = document.getElementById("cat-budget-label");
+        if (lbl) lbl.textContent = formatINR(val);
+      });
+      budgetRange.addEventListener("change", (e) => {
+        ui.catFilters.maxBudget = Number(e.target.value);
+        renderCategoryView();
+      });
+    }
+
+    const samagriToggle = document.getElementById("cat-samagri-toggle");
+    if (samagriToggle) {
+      samagriToggle.addEventListener("click", () => {
+        ui.catFilters.samagriOnly = !ui.catFilters.samagriOnly;
+        renderCategoryView();
+      });
+    }
+
+    const resetBtn = document.getElementById("cat-reset-filters-btn");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        ui.catFilters = {
+          query: "",
+          sort: "price-asc",
+          maxBudget: stats.max,
+          language: "All",
+          samagriOnly: false,
+        };
+        renderCategoryView();
+      });
+    }
+
+    section.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", () => copyToClipboard(btn.getAttribute("data-copy-phone"), "Phone number"));
+    });
+
+    section.querySelectorAll("[data-book-bramana]").forEach((btn) => {
+      btn.addEventListener("click", () => openBookingModal(btn.getAttribute("data-book-bramana"), cat.id));
+    });
+
+    section.querySelectorAll("[data-view-profile]").forEach((btn) => {
+      btn.addEventListener("click", () => openProfileModal(btn.getAttribute("data-view-profile"), cat.id));
+    });
+
+    section.querySelectorAll("[data-jump-category]").forEach((btn) => {
+      btn.addEventListener("click", () => navigate("category", { categoryId: btn.getAttribute("data-jump-category") }));
+    });
+
+    section.querySelectorAll("[data-compare-toggle]").forEach((cb) => {
+      cb.addEventListener("change", (e) => {
+        const id = cb.getAttribute("data-compare-toggle");
+        if (e.target.checked) {
+          if (ui.compareIds.length >= 3) {
+            e.target.checked = false;
+            showToast("Compare up to 3 Bramanas side by side", "error");
+            return;
+          }
+          if (!ui.compareIds.includes(id)) ui.compareIds.push(id);
+        } else {
+          ui.compareIds = ui.compareIds.filter((x) => x !== id);
+        }
+        renderCompareTray();
+        cb.closest(".bramana-card").classList.toggle("is-compared", e.target.checked);
+      });
+    });
+
+    renderCompareTray();
+  }
+
+  function renderBramanaCard(entry, currentCat, stats) {
+    const { bramana, service, amount } = entry;
+    const tier = getPriceTier(amount, stats);
+    const isCompared = ui.compareIds.includes(bramana.id);
+    const otherServices = bramana.services.filter((s) => s.categoryId !== currentCat.id);
+
+    return `
+      <article class="bramana-card ${isCompared ? "is-compared" : ""}">
+        <div class="bramana-card-head">
+          <div class="bramana-identity">
+            <div class="avatar" aria-hidden="true">${esc(getInitials(bramana.name))}</div>
+            <div>
+              <div class="bramana-name-row">
+                <h3>${esc(bramana.name)}</h3>
+                ${
+                  bramana.verified
+                    ? `<span class="verified-badge">${iconSvg("check", "icon icon--sm")} Verified</span>`
+                    : ""
+                }
+              </div>
+              <div class="bramana-sub">${esc(bramana.sampradaya || bramana.title)}</div>
+            </div>
+          </div>
+
+          <div class="price-box">
+            <div class="price-label">Expected Dakshina</div>
+            <div class="price-amount">${esc(formatINR(amount))}</div>
+            <span class="price-tier ${tier.cls}">${esc(tier.label)}</span>
+          </div>
+        </div>
+
+        <!-- Phone visible directly; NO Bramana location shown -->
+        <div class="bramana-phone-row">
+          <div>
+            <div class="phone-display">
+              ${iconSvg("phone", "icon icon--sm")}
+              <span>${esc(bramana.phone)}</span>
+            </div>
+            <div class="phone-private-note">
+              ${iconSvg("lock", "icon icon--sm")} Priest location kept private
+            </div>
+          </div>
+          <div class="phone-actions">
+            <button type="button" class="btn btn--outline btn--xs" data-copy-phone="${esc(bramana.phone)}">
+              ${iconSvg("copy", "icon icon--sm")} Copy
+            </button>
+            <a class="btn btn--emerald btn--xs" href="${esc(telHref(bramana.phone))}">
+              ${iconSvg("phone", "icon icon--sm")} Call
+            </a>
+          </div>
+        </div>
+
+        <div class="bramana-stats">
+          <span class="stat-inline">${iconSvg("star", "icon icon--sm")} <strong>${esc(bramana.rating.toFixed(1))}</strong> (${bramana.completedCount} poojas)</span>
+          <span class="stat-inline">${iconSvg("award", "icon icon--sm")} ${bramana.experienceYears} yrs exp.</span>
+          ${service.durationNote ? `<span class="stat-inline">${iconSvg("clock", "icon icon--sm")} ${esc(service.durationNote)}</span>` : ""}
+        </div>
+
+        <p class="bramana-bio">${esc(bramana.bio || "Experienced Vedic scholar dedicated to authentic, punctual rituals.")}</p>
+
+        <div class="bramana-tags">
+          ${bramana.languages.map((l) => `<span class="mini-tag">${esc(l)}</span>`).join("")}
+          ${
+            bramana.samagriIncluded
+              ? `<span class="mini-tag mini-tag--emerald">${iconSvg("check", "icon icon--sm")} Samagri Included</span>`
+              : `<span class="mini-tag">Samagri by Host</span>`
+          }
+        </div>
+
+        ${
+          otherServices.length
+            ? `<div class="other-cats-row">
+                <span class="other-cats-label">Also performs:</span>
+                ${otherServices
+                  .map((s) => {
+                    const c = getCategory(s.categoryId);
+                    if (!c) return "";
+                    return `<button type="button" class="mini-tag mini-tag--cat" data-jump-category="${esc(c.id)}" title="Open ${esc(c.name)} (${esc(formatINR(s.expectedAmount))})">
+                      ${esc(c.name)}
+                    </button>`;
+                  })
+                  .join("")}
+              </div>`
+            : ""
+        }
+
+        <div class="bramana-card-footer">
+          <label class="compare-check">
+            <input type="checkbox" data-compare-toggle="${esc(bramana.id)}" ${isCompared ? "checked" : ""} />
+            <span>Compare</span>
+          </label>
+          <div class="footer-btns">
+            <button type="button" class="btn btn--ghost btn--sm" data-view-profile="${esc(bramana.id)}">Profile</button>
+            <button type="button" class="btn btn--primary btn--sm" data-book-bramana="${esc(bramana.id)}">Book Now</button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderCompareTray() {
+    const tray = document.getElementById("compare-tray");
+    if (ui.view !== "category" || ui.compareIds.length === 0) {
+      tray.hidden = true;
+      tray.innerHTML = "";
+      return;
+    }
+
+    const cat = getCategory(ui.selectedCategoryId);
+    const items = ui.compareIds
+      .map((id) => {
+        const b = getBramana(id);
+        const s = b?.services.find((x) => x.categoryId === cat.id);
+        return b && s ? { b, s } : null;
+      })
+      .filter(Boolean);
+
+    if (!items.length) {
+      tray.hidden = true;
+      return;
+    }
+
+    tray.hidden = false;
+    tray.innerHTML = `
+      <div class="compare-tray-items">
+        ${items
+          .map(
+            ({ b, s }) => `
+          <span class="compare-pill">
+            <span>${esc(b.name.split(" ").slice(-1)[0])} • ${esc(formatINR(s.expectedAmount))}</span>
+            <button type="button" data-remove-compare="${esc(b.id)}" aria-label="Remove ${esc(b.name)}">×</button>
+          </span>`
+          )
+          .join("")}
+      </div>
+      <div class="compare-tray-actions">
+        <button type="button" class="btn btn--ghost btn--xs" style="color:#fff;" id="clear-compare-btn">Clear</button>
+        <button type="button" class="btn btn--secondary btn--sm" id="open-compare-btn" ${items.length < 2 ? "disabled" : ""}>
+          Compare (${items.length})
+        </button>
+      </div>
+    `;
+
+    tray.querySelectorAll("[data-remove-compare]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.compareIds = ui.compareIds.filter((id) => id !== btn.getAttribute("data-remove-compare"));
+        renderCategoryView();
+      });
+    });
+
+    document.getElementById("clear-compare-btn").addEventListener("click", () => {
+      ui.compareIds = [];
+      renderCategoryView();
+    });
+
+    document.getElementById("open-compare-btn").addEventListener("click", () => {
+      if (items.length >= 2) openCompareModal(cat, items);
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // View 3: My Bookings (Booker Perspective)
+  // ---------------------------------------------------------------------------
+
+  function renderMyBookings() {
+    const section = document.getElementById("view-my-bookings");
+    const statuses = ["All", "Pending", "Confirmed", "Completed", "Cancelled"];
+
+    const list = [...store.bookings]
+      .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+      .filter((bk) => ui.myBookingsFilter === "All" || bk.status === ui.myBookingsFilter);
+
+    section.innerHTML = `
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1>My Bookings</h1>
+            <p>
+              Track every ritual you have booked, call your assigned Bramana directly, and verify the exact event
+              location shared with them so they can reach on time.
+            </p>
+          </div>
+          <div class="chip-row">
+            ${statuses
+              .map(
+                (st) => `<button type="button" class="chip ${ui.myBookingsFilter === st ? "is-active" : ""}" data-bk-filter="${esc(st)}">${esc(st)}</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        ${
+          list.length
+            ? `<div class="bookings-list">
+                ${list.map((bk) => renderBookerBookingCard(bk)).join("")}
+              </div>`
+            : `<div class="empty-state">
+                ${iconSvg("calendar", "icon icon--lg")}
+                <h3>${ui.myBookingsFilter === "All" ? "No bookings yet" : `No ${ui.myBookingsFilter.toLowerCase()} bookings`}</h3>
+                <p>Explore pooja categories to compare expected dakshina across Bramanas and schedule your ritual.</p>
+                <button type="button" class="btn btn--primary" id="my-bk-explore-btn">Explore Pooja Categories</button>
+              </div>`
+        }
+      </div>
+    `;
+
+    section.querySelectorAll("[data-bk-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.myBookingsFilter = btn.getAttribute("data-bk-filter");
+        renderMyBookings();
+      });
+    });
+
+    section.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", () => copyToClipboard(btn.getAttribute("data-copy-phone"), "Bramana phone"));
+    });
+
+    section.querySelectorAll("[data-cancel-booking]").forEach((btn) => {
+      btn.addEventListener("click", () => updateBookingStatus(btn.getAttribute("data-cancel-booking"), "Cancelled"));
+    });
+
+    const expBtn = document.getElementById("my-bk-explore-btn");
+    if (expBtn) expBtn.addEventListener("click", () => navigate("explore"));
+  }
+
+  function renderBookerBookingCard(bk) {
+    const cat = getCategory(bk.categoryId);
+    const bramana = getBramana(bk.bramanaId);
+    const statusCls = `status-badge--${bk.status.toLowerCase()}`;
+    const address = formatAddress(bk.eventLocation);
+
+    return `
+      <article class="booking-card">
+        <div class="booking-card-top">
+          <div>
+            <div class="booking-id">Booking #${esc(bk.id.toUpperCase())} • ${esc(cat ? cat.name : bk.categoryId)}</div>
+            <h3 class="booking-title">${esc(bramana ? bramana.name : "Assigned Bramana")}</h3>
+            <div class="bramana-sub">
+              ${esc(formatDate(bk.eventDate))} at ${esc(formatTime(bk.eventTime))} • Booked by ${esc(bk.bookerName)}
+            </div>
+          </div>
+          <div class="booking-status-row">
+            <strong style="font-size:1.15rem; color:var(--primary);">${esc(formatINR(bk.expectedAmount))}</strong>
+            <span class="status-badge ${statusCls}">${esc(bk.status)}</span>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <div class="booking-detail-box">
+            <div class="detail-box-title">
+              <span>Assigned Bramana Contact</span>
+              <span>${iconSvg("lock", "icon icon--sm")} Location Private</span>
+            </div>
+            ${
+              bramana
+                ? `<div class="detail-primary">${esc(bramana.name)}</div>
+                   <div class="detail-line" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:8px;">
+                     <strong>${esc(bramana.phone)}</strong>
+                     <button type="button" class="btn btn--outline btn--xs" data-copy-phone="${esc(bramana.phone)}">Copy</button>
+                     <a class="btn btn--emerald btn--xs" href="${esc(telHref(bramana.phone))}">Call</a>
+                   </div>
+                   <div class="detail-line" style="margin-top:6px;">
+                     ${esc(bramana.sampradaya || bramana.title)} • ${bramana.samagriIncluded ? "Samagri included by priest" : "Samagri arranged by booker"}
+                   </div>`
+                : `<div class="detail-line">Bramana record unavailable</div>`
+            }
+          </div>
+
+          <div class="booking-detail-box booking-detail-box--location">
+            <div class="detail-box-title">
+              <span>Your Location Shared With This Bramana</span>
+              <span>${iconSvg("pin", "icon icon--sm")}</span>
+            </div>
+            <div class="detail-primary">${esc(address)}</div>
+            ${
+              bk.eventLocation.landmark
+                ? `<div class="detail-landmark">Landmark: ${esc(bk.eventLocation.landmark)}</div>`
+                : ""
+            }
+            ${bk.notes ? `<div class="detail-line" style="margin-top:8px;"><strong>Note:</strong> ${esc(bk.notes)}</div>` : ""}
+          </div>
+        </div>
+
+        <div class="booking-card-footer">
+          <span class="field-hint">
+            Expected dakshina is visible upfront (${esc(formatINR(bk.expectedAmount))}). Location is visible only to this booked Bramana.
+          </span>
+          <div class="footer-btns">
+            ${
+              bk.status === "Pending" || bk.status === "Confirmed"
+                ? `<button type="button" class="btn btn--danger-outline btn--xs" data-cancel-booking="${esc(bk.id)}">Cancel Booking</button>`
+                : ""
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  // ---------------------------------------------------------------------------
+  // View 4: Bramana Portal (Incoming Bookings, My Services & Pricing, Register)
+  // ---------------------------------------------------------------------------
+
+  function renderBramanaPortal() {
+    const section = document.getElementById("view-bramana-portal");
+    const activeBramana = getBramana(store.activeBramanaId) || store.bramanas[0];
+
+    section.innerHTML = `
+      <div class="container">
+        <div class="page-header">
+          <div>
+            <h1>Bramana Portal</h1>
+            <p>
+              View incoming ritual requests with the booker's exact event location so you can arrive on time,
+              manage multiple pooja categories with individual expected dakshina, or register a new Bramana.
+            </p>
+          </div>
+        </div>
+
+        <div class="portal-bar">
+          <div class="subtabs" role="tablist">
+            <button type="button" class="subtab-btn ${ui.portalTab === "incoming" ? "is-active" : ""}" data-portal-tab="incoming">
+              ${iconSvg("calendar", "icon icon--sm")} Incoming Bookings
+            </button>
+            <button type="button" class="subtab-btn ${ui.portalTab === "services" ? "is-active" : ""}" data-portal-tab="services">
+              ${iconSvg("award", "icon icon--sm")} My Categories &amp; Dakshina
+            </button>
+            <button type="button" class="subtab-btn ${ui.portalTab === "register" ? "is-active" : ""}" data-portal-tab="register">
+              ${iconSvg("plus", "icon icon--sm")} Register New Bramana
+            </button>
+          </div>
+
+          ${
+            ui.portalTab !== "register" && activeBramana
+              ? `<div class="active-bramana-switcher">
+                  <label for="active-bramana-select">Viewing as:</label>
+                  <select id="active-bramana-select" class="select-input">
+                    ${store.bramanas
+                      .map(
+                        (b) => `<option value="${esc(b.id)}" ${b.id === activeBramana.id ? "selected" : ""}>${esc(b.name)}</option>`
+                      )
+                      .join("")}
+                  </select>
+                </div>`
+              : ""
+          }
+        </div>
+
+        <div id="portal-tab-content"></div>
+      </div>
+    `;
+
+    section.querySelectorAll("[data-portal-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.portalTab = btn.getAttribute("data-portal-tab");
+        renderBramanaPortal();
+      });
+    });
+
+    const switcher = document.getElementById("active-bramana-select");
+    if (switcher) {
+      switcher.addEventListener("change", (e) => {
+        store.activeBramanaId = e.target.value;
+        saveState();
+        updateHeaderBadges();
+        renderBramanaPortal();
+      });
+    }
+
+    const body = document.getElementById("portal-tab-content");
+    if (ui.portalTab === "incoming") {
+      renderPortalIncoming(body, activeBramana);
+    } else if (ui.portalTab === "services") {
+      renderPortalServices(body, activeBramana);
+    } else {
+      renderPortalRegister(body);
+    }
+  }
+
+  function renderPortalIncoming(container, bramana) {
+    if (!bramana) {
+      container.innerHTML = `<div class="empty-state"><h3>No Bramana profiles yet</h3></div>`;
+      return;
+    }
+
+    // Strict ownership check: a Bramana ONLY sees bookings addressed to them (and thus ONLY those bookers' locations)
+    const myBookings = store.bookings
+      .filter((b) => b.bramanaId === bramana.id)
+      .sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
+
+    const pendingCount = myBookings.filter((b) => b.status === "Pending").length;
+    const confirmedCount = myBookings.filter((b) => b.status === "Confirmed").length;
+    const expectedTotal = myBookings
+      .filter((b) => b.status === "Pending" || b.status === "Confirmed")
+      .reduce((acc, b) => acc + Number(b.expectedAmount || 0), 0);
+
+    const filtered = myBookings.filter(
+      (b) => ui.portalBookingsFilter === "All" || b.status === ui.portalBookingsFilter
+    );
+
+    container.innerHTML = `
+      <div class="portal-kpis">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Categories</div>
+          <div class="kpi-value">${bramana.services.length}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Pending Requests</div>
+          <div class="kpi-value" style="color:var(--amber);">${pendingCount}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Confirmed Poojas</div>
+          <div class="kpi-value" style="color:var(--emerald);">${confirmedCount}</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Upcoming Dakshina</div>
+          <div class="kpi-value" style="color:var(--primary);">${esc(formatINR(expectedTotal))}</div>
+        </div>
+      </div>
+
+      <div class="portal-notice portal-notice--emerald">
+        ${iconSvg("shield", "icon")}
+        <div>
+          <strong>Privacy active for ${esc(bramana.name)}:</strong> You see the <strong>full event location</strong> strictly
+          for bookers who have booked <em>you</em>, so you can reach their venue on time. Your own location is never stored
+          or shown — bookers only see your phone number (<strong>${esc(bramana.phone)}</strong>).
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:0;">
+        <h2 style="font-size:1.25rem;">Your Booked Rituals (${myBookings.length})</h2>
+        <div class="chip-row">
+          ${["All", "Pending", "Confirmed", "Completed", "Cancelled"]
+            .map(
+              (st) => `<button type="button" class="chip ${ui.portalBookingsFilter === st ? "is-active" : ""}" data-pfilter="${esc(st)}">${esc(st)}</button>`
+            )
+            .join("")}
+        </div>
+      </div>
+
+      ${
+        filtered.length
+          ? `<div class="bookings-list">
+              ${filtered.map((bk) => renderBramanaBookingCard(bk)).join("")}
+            </div>`
+          : `<div class="empty-state">
+              ${iconSvg("calendar", "icon icon--lg")}
+              <h3>No ${ui.portalBookingsFilter === "All" ? "bookings" : ui.portalBookingsFilter.toLowerCase() + " bookings"} for ${esc(bramana.name)}</h3>
+              <p>Try switching "Viewing as" to another Bramana with bookings (e.g., Acharya Raghavendra Shastri or Pandit Narayan Bhat), or place a new booking from Explore Poojas.</p>
+              <button type="button" class="btn btn--outline" id="portal-go-explore-btn">Browse Pooja Categories</button>
+            </div>`
+      }
+    `;
+
+    container.querySelectorAll("[data-pfilter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ui.portalBookingsFilter = btn.getAttribute("data-pfilter");
+        renderPortalIncoming(container, bramana);
+      });
+    });
+
+    container.querySelectorAll("[data-copy-address]").forEach((btn) => {
+      btn.addEventListener("click", () => copyToClipboard(btn.getAttribute("data-copy-address"), "Event location"));
+    });
+
+    container.querySelectorAll("[data-copy-phone]").forEach((btn) => {
+      btn.addEventListener("click", () => copyToClipboard(btn.getAttribute("data-copy-phone"), "Booker phone"));
+    });
+
+    container.querySelectorAll("[data-set-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        updateBookingStatus(btn.getAttribute("data-booking-id"), btn.getAttribute("data-set-status"));
+      });
+    });
+
+    const expBtn = document.getElementById("portal-go-explore-btn");
+    if (expBtn) expBtn.addEventListener("click", () => navigate("explore"));
+  }
+
+  function renderBramanaBookingCard(bk) {
+    const cat = getCategory(bk.categoryId);
+    const statusCls = `status-badge--${bk.status.toLowerCase()}`;
+    const address = formatAddress(bk.eventLocation);
+    const mapHref = safeMapUrl(bk.eventLocation);
+
+    return `
+      <article class="booking-card">
+        <div class="booking-card-top">
+          <div>
+            <div class="booking-id">Booking #${esc(bk.id.toUpperCase())} • ${esc(cat ? cat.name : bk.categoryId)}</div>
+            <h3 class="booking-title">${esc(bk.bookerName)}</h3>
+            <div class="bramana-sub">
+              ${iconSvg("calendar", "icon icon--sm")} ${esc(formatDate(bk.eventDate))} • ${esc(formatTime(bk.eventTime))}
+            </div>
+          </div>
+          <div class="booking-status-row">
+            <strong style="font-size:1.15rem; color:var(--primary);">${esc(formatINR(bk.expectedAmount))}</strong>
+            <span class="status-badge ${statusCls}">${esc(bk.status)}</span>
+          </div>
+        </div>
+
+        <div class="booking-grid">
+          <!-- Prominent Booker Event Location so the Bramana can reach on time -->
+          <div class="booking-detail-box booking-detail-box--location">
+            <div class="detail-box-title">
+              <span>${iconSvg("pin", "icon icon--sm")} Booker's Event Location (Reach On Time)</span>
+              <span>Shared With You</span>
+            </div>
+            <div class="detail-primary">${esc(address)}</div>
+            ${
+              bk.eventLocation.landmark
+                ? `<div class="detail-landmark">Landmark: ${esc(bk.eventLocation.landmark)}</div>`
+                : ""
+            }
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+              <button type="button" class="btn btn--outline btn--xs" data-copy-address="${esc(address + (bk.eventLocation.landmark ? " (Landmark: " + bk.eventLocation.landmark + ")" : ""))}">
+                ${iconSvg("copy", "icon icon--sm")} Copy Address
+              </button>
+              <a class="btn btn--emerald btn--xs" href="${esc(mapHref)}" target="_blank" rel="noopener noreferrer">
+                ${iconSvg("external", "icon icon--sm")} Open in Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="booking-detail-box">
+            <div class="detail-box-title">
+              <span>Booker Contact &amp; Ritual Notes</span>
+            </div>
+            <div class="detail-primary" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span>${esc(bk.bookerPhone)}</span>
+              <button type="button" class="btn btn--outline btn--xs" data-copy-phone="${esc(bk.bookerPhone)}">Copy</button>
+              <a class="btn btn--emerald btn--xs" href="${esc(telHref(bk.bookerPhone))}">Call Booker</a>
+            </div>
+            <div class="detail-line" style="margin-top:8px;">
+              <strong>Samagri:</strong> ${bk.samagriPreference === "bramana" ? "Priest brings samagri" : "Booker arranges samagri"}
+            </div>
+            ${bk.notes ? `<div class="detail-line" style="margin-top:6px;"><strong>Notes:</strong> ${esc(bk.notes)}</div>` : ""}
+          </div>
+        </div>
+
+        <div class="booking-card-footer">
+          <span class="field-hint">Expected Dakshina agreed: <strong>${esc(formatINR(bk.expectedAmount))}</strong></span>
+          <div class="footer-btns">
+            ${
+              bk.status === "Pending"
+                ? `<button type="button" class="btn btn--emerald btn--sm" data-booking-id="${esc(bk.id)}" data-set-status="Confirmed">Accept &amp; Confirm</button>
+                   <button type="button" class="btn btn--danger-outline btn--sm" data-booking-id="${esc(bk.id)}" data-set-status="Cancelled">Decline</button>`
+                : bk.status === "Confirmed"
+                ? `<button type="button" class="btn btn--primary btn--sm" data-booking-id="${esc(bk.id)}" data-set-status="Completed">Mark Completed</button>
+                   <button type="button" class="btn btn--danger-outline btn--sm" data-booking-id="${esc(bk.id)}" data-set-status="Cancelled">Cancel</button>`
+                : `<span class="field-hint">No pending action</span>`
+            }
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderPortalServices(container, bramana) {
+    if (!bramana) return;
+    renderBramanaProfileForm(container, bramana, "edit");
+  }
+
+  function renderPortalRegister(container) {
+    renderBramanaProfileForm(container, null, "create");
+  }
+
+  function renderBramanaProfileForm(container, existing, mode) {
+    const isEdit = mode === "edit" && Boolean(existing);
+    const serviceMap = {};
+    if (isEdit) {
+      for (const s of existing.services) {
+        serviceMap[s.categoryId] = { expectedAmount: s.expectedAmount, durationNote: s.durationNote };
+      }
+    }
+    const selectedLangs = new Set(isEdit ? existing.languages : ["Sanskrit"]);
+
+    container.innerHTML = `
+      <form class="form-card" id="bramana-form" novalidate>
+        <div class="portal-notice">
+          ${iconSvg("lock", "icon")}
+          <div>
+            <strong>Privacy Guarantee:</strong> Enter your <strong>phone number</strong> so bookers can contact you directly.
+            There is intentionally <strong>no location field</strong> for Bramanas anywhere on VedaSetu. You will appear
+            <strong>exclusively</strong> in the pooja categories you check below.
+          </div>
+        </div>
+
+        <div id="bramana-form-error" class="form-error" hidden></div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">${isEdit ? "Update Profile & Phone Number" : "1. Bramana Profile & Contact"}</h3>
+          <p class="form-section-desc">Only your name, qualifications, phone number, languages, and selected categories are shown.</p>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bf-name">Full Name <span class="required-mark">*</span></label>
+              <input id="bf-name" type="text" class="text-input" placeholder="e.g., Pandit Venkatramaiah Sastri" value="${esc(isEdit ? existing.name : "")}" required />
+            </div>
+
+            <div class="field">
+              <label for="bf-title">Title</label>
+              <select id="bf-title" class="select-input">
+                ${["Pandit", "Acharya", "Sastri", "Purohit", "Ghanapathi"]
+                  .map(
+                    (t) => `<option value="${t}" ${(isEdit ? existing.title : "Pandit") === t ? "selected" : ""}>${t}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="bf-phone">Phone Number (Shown to Bookers) <span class="required-mark">*</span></label>
+              <input id="bf-phone" type="tel" class="text-input" placeholder="e.g., +91 98450 54321" value="${esc(isEdit ? existing.phone : "")}" required />
+              <span class="field-hint field-hint--privacy">${iconSvg("lock", "icon icon--sm")} Your home/personal location is NOT asked or displayed.</span>
+            </div>
+
+            <div class="field">
+              <label for="bf-exp">Years of Experience <span class="required-mark">*</span></label>
+              <input id="bf-exp" type="number" min="0" max="80" class="text-input" value="${esc(isEdit ? existing.experienceYears : 8)}" required />
+            </div>
+
+            <div class="field">
+              <label for="bf-sampradaya">Veda / Sampradaya</label>
+              <input id="bf-sampradaya" type="text" class="text-input" placeholder="e.g., Krishna Yajurveda (Smartha)" value="${esc(isEdit ? existing.sampradaya : "")}" />
+            </div>
+
+            <div class="field">
+              <label for="bf-samagri">Pooja Samagri Arrangement</label>
+              <select id="bf-samagri" class="select-input">
+                <option value="false" ${!isEdit || !existing.samagriIncluded ? "selected" : ""}>Booker arranges samagri (checklist provided)</option>
+                <option value="true" ${isEdit && existing.samagriIncluded ? "selected" : ""}>Samagri included by Bramana</option>
+              </select>
+            </div>
+
+            <div class="field field--full">
+              <label>Languages Known <span class="required-mark">*</span></label>
+              <div class="lang-chips-picker" id="bf-lang-picker">
+                ${ALL_LANGUAGES.map(
+                  (lang) => `<button type="button" class="lang-chip-btn ${selectedLangs.has(lang) ? "is-selected" : ""}" data-lang="${esc(lang)}">${esc(lang)}</button>`
+                ).join("")}
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="bf-bio">Short Introduction / Ritual Specialization</label>
+              <textarea id="bf-bio" rows="2" class="textarea-input" placeholder="Describe your Vedic background, chanting style, or experience (do not include your address/location)…">${esc(isEdit ? existing.bio : "")}</textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3 class="form-section-title">${isEdit ? "Manage Pooja Categories & Expected Dakshina" : "2. Select Pooja Categories & Set Expected Payment (₹)"}</h3>
+          <p class="form-section-desc">
+            Select <strong>one or multiple</strong> categories. You will be visible <strong>only</strong> inside the categories you check,
+            showing your exact expected payment for each so bookers can compare priests fairly.
+          </p>
+
+          <div class="service-picker-grid" id="bf-services-grid">
+            ${CATEGORIES.map((cat) => {
+              const checked = Boolean(serviceMap[cat.id]);
+              const stats = getCategoryStats(cat.id);
+              const rangeHint = stats.count
+                ? `Others charge ${formatINR(stats.min)}${stats.max > stats.min ? " – " + formatINR(stats.max) : ""}`
+                : "No priests listed yet";
+              const amtVal = checked ? serviceMap[cat.id].expectedAmount : stats.avg || "";
+              const durVal = checked ? serviceMap[cat.id].durationNote : "";
+              return `
+                <div class="service-pick-item ${checked ? "is-selected" : ""}" data-service-card="${esc(cat.id)}">
+                  <label class="service-pick-head">
+                    <span class="service-pick-left">
+                      <input type="checkbox" data-cat-check="${esc(cat.id)}" ${checked ? "checked" : ""} />
+                      <span>
+                        <div class="service-pick-name">${esc(cat.name)}</div>
+                        <div class="service-pick-range">${esc(cat.duration)} • ${esc(rangeHint)}</div>
+                      </span>
+                    </span>
+                  </label>
+                  <div class="service-pick-fields" ${checked ? "" : "hidden"}>
+                    <div class="field">
+                      <label for="amt-${esc(cat.id)}">Expected Payment (₹) *</label>
+                      <div class="currency-input-wrap">
+                        <span class="currency-prefix">₹</span>
+                        <input
+                          id="amt-${esc(cat.id)}"
+                          type="number"
+                          min="100"
+                          step="50"
+                          class="text-input"
+                          placeholder="e.g., 3000"
+                          value="${esc(amtVal)}"
+                          data-cat-amt="${esc(cat.id)}"
+                        />
+                      </div>
+                    </div>
+                    <div class="field">
+                      <label for="dur-${esc(cat.id)}">Note (optional)</label>
+                      <input
+                        id="dur-${esc(cat.id)}"
+                        type="text"
+                        class="text-input"
+                        placeholder="e.g., 2.5 hrs"
+                        value="${esc(durVal)}"
+                        data-cat-dur="${esc(cat.id)}"
+                      />
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="form-actions">
+          ${
+            isEdit
+              ? `<button type="button" class="btn btn--outline" id="bf-preview-cat-btn">Preview Listing in Category</button>`
+              : `<button type="button" class="btn btn--ghost" id="bf-cancel-btn">Cancel</button>`
+          }
+          <button type="submit" class="btn btn--primary">
+            ${isEdit ? "Save Categories & Pricing" : "Complete Bramana Registration"}
+          </button>
+        </div>
+      </form>
+    `;
+
+    // Toggle language chips
+    container.querySelectorAll("[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const l = btn.getAttribute("data-lang");
+        if (selectedLangs.has(l)) {
+          selectedLangs.delete(l);
+          btn.classList.remove("is-selected");
+        } else {
+          selectedLangs.add(l);
+          btn.classList.add("is-selected");
+        }
+      });
+    });
+
+    // Toggle category checkboxes & reveal expected amount fields
+    container.querySelectorAll("[data-cat-check]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const catId = cb.getAttribute("data-cat-check");
+        const card = container.querySelector(`[data-service-card="${catId}"]`);
+        const fields = card.querySelector(".service-pick-fields");
+        card.classList.toggle("is-selected", cb.checked);
+        fields.hidden = !cb.checked;
+        if (cb.checked) {
+          const amtInput = card.querySelector(`[data-cat-amt="${catId}"]`);
+          setTimeout(() => amtInput.focus(), 40);
+        }
+      });
+    });
+
+    const cancelBtn = document.getElementById("bf-cancel-btn");
+    if (cancelBtn) cancelBtn.addEventListener("click", () => navigate("bramana-portal", { portalTab: "incoming" }));
+
+    const previewBtn = document.getElementById("bf-preview-cat-btn");
+    if (previewBtn && isEdit && existing.services.length) {
+      previewBtn.addEventListener("click", () => navigate("category", { categoryId: existing.services[0].categoryId }));
+    }
+
+    document.getElementById("bramana-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("bramana-form-error");
+      const showError = (msg) => {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+        errEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+
+      const name = document.getElementById("bf-name").value.trim();
+      const title = document.getElementById("bf-title").value;
+      const phone = document.getElementById("bf-phone").value.trim();
+      const experienceYears = Number(document.getElementById("bf-exp").value);
+      const sampradaya = document.getElementById("bf-sampradaya").value.trim();
+      const samagriIncluded = document.getElementById("bf-samagri").value === "true";
+      const bio = document.getElementById("bf-bio").value.trim();
+      const languages = Array.from(selectedLangs);
+
+      if (name.length < 3) return showError("Please enter the Bramana's full name.");
+      const digits = phone.replace(/\D/g, "");
+      if (digits.length < 10) return showError("Please enter a valid phone number (at least 10 digits).");
+      if (!languages.length) return showError("Please select at least one language.");
+
+      const services = [];
+      let missingAmountCat = null;
+      container.querySelectorAll("[data-cat-check]:checked").forEach((cb) => {
+        const catId = cb.getAttribute("data-cat-check");
+        const amt = Math.round(Number(container.querySelector(`[data-cat-amt="${catId}"]`).value));
+        const dur = container.querySelector(`[data-cat-dur="${catId}"]`).value.trim();
+        if (!Number.isFinite(amt) || amt <= 0) {
+          missingAmountCat = getCategory(catId)?.name || catId;
+        } else {
+          services.push({ categoryId: catId, expectedAmount: amt, durationNote: dur });
+        }
+      });
+
+      if (missingAmountCat) {
+        return showError(`Please enter a valid expected payment (₹) for ${missingAmountCat}.`);
+      }
+      if (!services.length) {
+        return showError("Please select at least one pooja category so bookers can find you there.");
+      }
+
+      errEl.hidden = true;
+
+      if (isEdit) {
+        const idx = store.bramanas.findIndex((b) => b.id === existing.id);
+        store.bramanas[idx] = sanitizeBramana({
+          ...existing,
+          name,
+          title,
+          phone,
+          experienceYears,
+          sampradaya,
+          samagriIncluded,
+          bio,
+          languages,
+          services,
+        });
+        saveState();
+        updateHeaderBadges();
+        showToast(`Updated ${services.length} ${services.length === 1 ? "category" : "categories"} for ${name}`, "success");
+        renderBramanaPortal();
+      } else {
+        const newId = "br-" + Date.now().toString(36);
+        const created = sanitizeBramana({
+          id: newId,
+          name,
+          title,
+          phone,
+          experienceYears,
+          sampradaya,
+          samagriIncluded,
+          bio,
+          languages,
+          services,
+          rating: 4.8,
+          completedCount: 0,
+          verified: true,
+          createdAt: new Date().toISOString(),
+        });
+        store.bramanas.unshift(created);
+        store.activeBramanaId = newId;
+        saveState();
+        updateHeaderBadges();
+        showToast(`${name} registered in ${services.length} ${services.length === 1 ? "category" : "categories"}!`, "success");
+        openRegistrationSuccessModal(created);
+      }
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Booking Status Updates
+  // ---------------------------------------------------------------------------
+
+  function updateBookingStatus(bookingId, newStatus) {
+    const bk = store.bookings.find((b) => b.id === bookingId);
+    if (!bk) return;
+    bk.status = newStatus;
+    if (newStatus === "Completed") {
+      const br = getBramana(bk.bramanaId);
+      if (br) br.completedCount += 1;
+    }
+    saveState();
+    updateHeaderBadges();
+    showToast(`Booking marked as ${newStatus}`, newStatus === "Cancelled" ? "default" : "success");
+    render();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Modals (Booking, Compare, Profile, Privacy, Registration Confirmation)
+  // ---------------------------------------------------------------------------
+
+  function showModal(html, wide = false) {
+    const root = document.getElementById("modal-root");
+    const dialog = document.getElementById("modal-dialog");
+    dialog.className = "modal-dialog" + (wide ? " modal-dialog--wide" : "");
+    dialog.innerHTML = html;
+    root.hidden = false;
+    document.body.style.overflow = "hidden";
+
+    dialog.querySelectorAll("[data-close-modal]").forEach((el) => {
+      el.addEventListener("click", closeModal);
+    });
+  }
+
+  function closeModal() {
+    const root = document.getElementById("modal-root");
+    root.hidden = true;
+    document.getElementById("modal-dialog").innerHTML = "";
+    document.body.style.overflow = "";
+  }
+
+  function openBookingModal(bramanaId, categoryId) {
+    const bramana = getBramana(bramanaId);
+    const cat = getCategory(categoryId);
+    const service = bramana?.services.find((s) => s.categoryId === categoryId);
+    if (!bramana || !cat || !service) return;
+
+    showModal(`
+      <div class="modal-header">
+        <div>
+          <h2>Book ${esc(cat.name)}</h2>
+          <p class="section-subtitle">${esc(bramana.name)} • Phone: <strong>${esc(bramana.phone)}</strong></p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+
+      <form id="booking-form" novalidate>
+        <div class="modal-body">
+          <div class="booking-summary-banner">
+            <div>
+              <div class="field-hint">Expected Dakshina for ${esc(cat.name)}</div>
+              <div style="font-size:1.35rem; font-weight:800; color:var(--primary);">${esc(formatINR(service.expectedAmount))}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="field-hint">Priest Phone (Direct)</div>
+              <div style="font-weight:700;">${esc(bramana.phone)}</div>
+              <div class="field-hint" style="color:var(--emerald);">Priest location kept private</div>
+            </div>
+          </div>
+
+          <div id="booking-form-error" class="form-error" hidden></div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bk-name">Your Full Name <span class="required-mark">*</span></label>
+              <input id="bk-name" type="text" class="text-input" placeholder="e.g., Arjun &amp; Deepa Rao" required />
+            </div>
+
+            <div class="field">
+              <label for="bk-phone">Your Phone Number <span class="required-mark">*</span></label>
+              <input id="bk-phone" type="tel" class="text-input" placeholder="e.g., +91 98450 98765" required />
+            </div>
+
+            <div class="field">
+              <label for="bk-date">Event Date <span class="required-mark">*</span></label>
+              <input id="bk-date" type="date" min="${todayISO()}" value="${todayISO()}" class="text-input" required />
+            </div>
+
+            <div class="field">
+              <label for="bk-time">Preferred Muhurtham / Start Time <span class="required-mark">*</span></label>
+              <input id="bk-time" type="time" value="07:30" class="text-input" required />
+            </div>
+          </div>
+
+          <div class="location-fieldset">
+            <div class="location-fieldset-title">
+              ${iconSvg("pin", "icon icon--sm")} Your Event Location (Shared ONLY with ${esc(bramana.name)})
+            </div>
+            <p class="location-fieldset-desc">
+              This address is required so your booked Bramana can reach your home or function hall on time. Other Bramanas cannot see it.
+            </p>
+            <div class="form-grid">
+              <div class="field field--full">
+                <label for="bk-address">House / Flat / Hall Address <span class="required-mark">*</span></label>
+                <input id="bk-address" type="text" class="text-input" placeholder="e.g., Flat 204, Sri Krishna Apartments, 5th Cross" required />
+              </div>
+
+              <div class="field">
+                <label for="bk-area">Area / Locality <span class="required-mark">*</span></label>
+                <input id="bk-area" type="text" class="text-input" placeholder="e.g., Malleshwaram" required />
+              </div>
+
+              <div class="field">
+                <label for="bk-city">City <span class="required-mark">*</span></label>
+                <input id="bk-city" type="text" class="text-input" placeholder="e.g., Bengaluru" required />
+              </div>
+
+              <div class="field">
+                <label for="bk-pin">PIN Code <span class="required-mark">*</span></label>
+                <input id="bk-pin" type="text" maxlength="10" class="text-input" placeholder="e.g., 560003" required />
+              </div>
+
+              <div class="field">
+                <label for="bk-landmark">Nearby Landmark (helpful)</label>
+                <input id="bk-landmark" type="text" class="text-input" placeholder="e.g., Near Sai Baba Temple" />
+              </div>
+
+              <div class="field field--full">
+                <label for="bk-map">Google Maps Link (optional)</label>
+                <input id="bk-map" type="url" class="text-input" placeholder="https://maps.google.com/…" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="bk-samagri">Samagri Preference</label>
+              <select id="bk-samagri" class="select-input">
+                <option value="booker" ${!bramana.samagriIncluded ? "selected" : ""}>I will arrange samagri</option>
+                <option value="bramana" ${bramana.samagriIncluded ? "selected" : ""}>Please bring samagri</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="bk-notes">Special Notes / Requests</label>
+              <input id="bk-notes" type="text" class="text-input" placeholder="e.g., Sankalpam names, guest count, parking info" />
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn--ghost" data-close-modal>Cancel</button>
+          <button type="submit" class="btn btn--primary">Confirm Booking (${esc(formatINR(service.expectedAmount))})</button>
+        </div>
+      </form>
+    `);
+
+    document.getElementById("booking-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById("booking-form-error");
+      const showError = (msg) => {
+        errEl.textContent = msg;
+        errEl.hidden = false;
+      };
+
+      const bookerName = document.getElementById("bk-name").value.trim();
+      const bookerPhone = document.getElementById("bk-phone").value.trim();
+      const eventDate = document.getElementById("bk-date").value;
+      const eventTime = document.getElementById("bk-time").value;
+      const addressLine = document.getElementById("bk-address").value.trim();
+      const area = document.getElementById("bk-area").value.trim();
+      const city = document.getElementById("bk-city").value.trim();
+      const pincode = document.getElementById("bk-pin").value.trim();
+      const landmark = document.getElementById("bk-landmark").value.trim();
+      const mapUrl = document.getElementById("bk-map").value.trim();
+      const samagriPreference = document.getElementById("bk-samagri").value;
+      const notes = document.getElementById("bk-notes").value.trim();
+
+      if (bookerName.length < 2) return showError("Please enter your name.");
+      if (bookerPhone.replace(/\D/g, "").length < 10) return showError("Please enter a valid contact phone number.");
+      if (!eventDate || !eventTime) return showError("Please select event date and start time.");
+      if (!addressLine || !area || !city || !pincode) {
+        return showError("Please complete the event address (street, area, city, and PIN code) so your Bramana can reach on time.");
+      }
+
+      const newBooking = {
+        id: "bk-" + Math.floor(1000 + Math.random() * 9000),
+        categoryId: cat.id,
+        bramanaId: bramana.id,
+        bookerName,
+        bookerPhone,
+        eventDate,
+        eventTime,
+        eventLocation: { addressLine, area, city, pincode, landmark, mapUrl },
+        samagriPreference,
+        notes,
+        expectedAmount: service.expectedAmount,
+        status: "Pending",
+        createdAt: new Date().toISOString(),
+      };
+
+      store.bookings.unshift(newBooking);
+      store.activeBramanaId = bramana.id;
+      saveState();
+      updateHeaderBadges();
+      closeModal();
+      showToast(`Booked ${bramana.name} for ${cat.name}!`, "success");
+      openBookingSuccessModal(newBooking, bramana, cat);
+    });
+  }
+
+  function openBookingSuccessModal(booking, bramana, cat) {
+    showModal(`
+      <div class="modal-header">
+        <div>
+          <h2>Booking Request Sent</h2>
+          <p class="section-subtitle">Reference #${esc(booking.id.toUpperCase())}</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+      <div class="modal-body">
+        <div class="portal-notice portal-notice--emerald">
+          ${iconSvg("check", "icon")}
+          <div>
+            <strong>${esc(bramana.name)}</strong> has been requested for <strong>${esc(cat.name)}</strong> on
+            <strong>${esc(formatDate(booking.eventDate))}</strong> at <strong>${esc(formatTime(booking.eventTime))}</strong>.
+          </div>
+        </div>
+        <div class="booking-detail-box" style="margin-bottom:12px;">
+          <div class="detail-box-title"><span>Bramana Phone (Location Kept Private)</span></div>
+          <div class="detail-primary">${esc(bramana.phone)} • Expected Dakshina: ${esc(formatINR(booking.expectedAmount))}</div>
+        </div>
+        <div class="booking-detail-box booking-detail-box--location">
+          <div class="detail-box-title"><span>Your Event Location Shared With ${esc(bramana.name)}</span></div>
+          <div class="detail-primary">${esc(formatAddress(booking.eventLocation))}</div>
+          ${booking.eventLocation.landmark ? `<div class="detail-landmark">Landmark: ${esc(booking.eventLocation.landmark)}</div>` : ""}
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--outline" id="succ-portal-btn">View as Bramana (See Shared Location)</button>
+        <button type="button" class="btn btn--primary" id="succ-mybk-btn">Go to My Bookings</button>
+      </div>
+    `);
+
+    document.getElementById("succ-mybk-btn").addEventListener("click", () => {
+      closeModal();
+      navigate("my-bookings");
+    });
+
+    document.getElementById("succ-portal-btn").addEventListener("click", () => {
+      closeModal();
+      navigate("bramana-portal", { portalTab: "incoming", activeBramanaId: bramana.id });
+    });
+  }
+
+  function openRegistrationSuccessModal(bramana) {
+    const firstCatId = bramana.services[0].categoryId;
+    showModal(`
+      <div class="modal-header">
+        <div>
+          <h2>Registration Complete</h2>
+          <p class="section-subtitle">${esc(bramana.name)} is now live on VedaSetu</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+      <div class="modal-body">
+        <div class="portal-notice portal-notice--emerald">
+          ${iconSvg("shield", "icon")}
+          <div>
+            Your phone number (<strong>${esc(bramana.phone)}</strong>) is visible to bookers.
+            <strong>No location</strong> was stored. You appear <strong>exclusively</strong> in the categories listed below:
+          </div>
+        </div>
+        <div class="profile-services-list">
+          ${bramana.services
+            .map((s) => {
+              const c = getCategory(s.categoryId);
+              return `
+              <div class="profile-service-row">
+                <div>
+                  <strong>${esc(c ? c.name : s.categoryId)}</strong>
+                  ${s.durationNote ? `<div class="field-hint">${esc(s.durationNote)}</div>` : ""}
+                </div>
+                <strong style="color:var(--primary);">${esc(formatINR(s.expectedAmount))}</strong>
+              </div>`;
+            })
+            .join("")}
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--outline" id="reg-portal-btn">Open Bramana Portal</button>
+        <button type="button" class="btn btn--primary" id="reg-view-cat-btn">View Listing in ${esc(getCategory(firstCatId)?.name || "Category")}</button>
+      </div>
+    `);
+
+    document.getElementById("reg-portal-btn").addEventListener("click", () => {
+      closeModal();
+      navigate("bramana-portal", { portalTab: "incoming", activeBramanaId: bramana.id });
+    });
+    document.getElementById("reg-view-cat-btn").addEventListener("click", () => {
+      closeModal();
+      navigate("category", { categoryId: firstCatId });
+    });
+  }
+
+  function openCompareModal(cat, items) {
+    const minAmount = Math.min(...items.map((x) => x.s.expectedAmount));
+
+    showModal(
+      `
+      <div class="modal-header">
+        <div>
+          <h2>Compare Bramanas for ${esc(cat.name)}</h2>
+          <p class="section-subtitle">Side-by-side expected dakshina, experience, languages &amp; direct phone numbers</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+      <div class="modal-body">
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th></th>
+                ${items.map(({ b }) => `<th>${esc(b.name)}</th>`).join("")}
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th>Expected Dakshina</th>
+                ${items
+                  .map(({ s }) => {
+                    const diff = s.expectedAmount - minAmount;
+                    return `<td>
+                      <strong style="font-size:1.12rem; color:var(--primary);">${esc(formatINR(s.expectedAmount))}</strong>
+                      <span class="compare-diff-note ${diff === 0 ? "compare-diff-note--best" : ""}">
+                        ${diff === 0 ? "Lowest among selected" : `+${formatINR(diff)} vs lowest`}
+                      </span>
+                    </td>`;
+                  })
+                  .join("")}
+              </tr>
+              <tr>
+                <th>Phone Number</th>
+                ${items
+                  .map(
+                    ({ b }) =>
+                      `<td><strong>${esc(b.phone)}</strong><div class="field-hint">Location private</div></td>`
+                  )
+                  .join("")}
+              </tr>
+              <tr>
+                <th>Experience</th>
+                ${items.map(({ b }) => `<td>${b.experienceYears} years (${b.completedCount} poojas)</td>`).join("")}
+              </tr>
+              <tr>
+                <th>Rating</th>
+                ${items.map(({ b }) => `<td>★ ${esc(b.rating.toFixed(1))} / 5.0</td>`).join("")}
+              </tr>
+              <tr>
+                <th>Sampradaya</th>
+                ${items.map(({ b }) => `<td>${esc(b.sampradaya || b.title)}</td>`).join("")}
+              </tr>
+              <tr>
+                <th>Languages</th>
+                ${items.map(({ b }) => `<td>${esc(b.languages.join(", "))}</td>`).join("")}
+              </tr>
+              <tr>
+                <th>Samagri</th>
+                ${items
+                  .map(({ b }) => `<td>${b.samagriIncluded ? "Included by Bramana" : "Arranged by Booker"}</td>`)
+                  .join("")}
+              </tr>
+              <tr>
+                <th>Other Categories</th>
+                ${items
+                  .map(({ b }) => {
+                    const others = b.services
+                      .filter((x) => x.categoryId !== cat.id)
+                      .map((x) => getCategory(x.categoryId)?.name)
+                      .filter(Boolean);
+                    return `<td>${esc(others.length ? others.join(", ") : "Only " + cat.name)}</td>`;
+                  })
+                  .join("")}
+              </tr>
+              <tr>
+                <th>Action</th>
+                ${items
+                  .map(
+                    ({ b }) =>
+                      `<td><button type="button" class="btn btn--primary btn--sm" data-cmp-book="${esc(b.id)}">Book Now</button></td>`
+                  )
+                  .join("")}
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--ghost" data-close-modal>Close</button>
+      </div>
+    `,
+      true
+    );
+
+    document.querySelectorAll("[data-cmp-book]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-cmp-book");
+        closeModal();
+        openBookingModal(id, cat.id);
+      });
+    });
+  }
+
+  function openProfileModal(bramanaId, currentCatId) {
+    const b = getBramana(bramanaId);
+    if (!b) return;
+    const currentService = b.services.find((s) => s.categoryId === currentCatId);
+
+    showModal(`
+      <div class="modal-header">
+        <div style="display:flex; gap:14px; align-items:center;">
+          <div class="avatar avatar--lg">${esc(getInitials(b.name))}</div>
+          <div>
+            <h2>${esc(b.name)}</h2>
+            <p class="section-subtitle">${esc(b.sampradaya || b.title)} • ${b.experienceYears} yrs exp. • ★ ${esc(b.rating.toFixed(1))}</p>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="bramana-phone-row" style="margin-bottom:16px;">
+          <div>
+            <div class="phone-display">${iconSvg("phone", "icon icon--sm")} ${esc(b.phone)}</div>
+            <div class="phone-private-note">${iconSvg("lock", "icon icon--sm")} Bramana location is never stored or displayed</div>
+          </div>
+          <div class="phone-actions">
+            <button type="button" class="btn btn--outline btn--xs" id="prof-copy-phone">Copy</button>
+            <a class="btn btn--emerald btn--xs" href="${esc(telHref(b.phone))}">Call Now</a>
+          </div>
+        </div>
+
+        <p style="color:var(--ink-700); margin-bottom:14px;">${esc(b.bio || "Experienced Vedic priest available for home and function hall rituals.")}</p>
+
+        <div class="bramana-tags" style="margin-bottom:16px;">
+          ${b.languages.map((l) => `<span class="mini-tag">${esc(l)}</span>`).join("")}
+          <span class="mini-tag ${b.samagriIncluded ? "mini-tag--emerald" : ""}">
+            ${b.samagriIncluded ? "Samagri included" : "Samagri arranged by booker"}
+          </span>
+        </div>
+
+        <h4 style="font-size:1rem;">Categories &amp; Expected Dakshina (${b.services.length})</h4>
+        <p class="field-hint">This Bramana appears ONLY under the categories listed below.</p>
+        <div class="profile-services-list">
+          ${b.services
+            .map((s) => {
+              const c = getCategory(s.categoryId);
+              const isCurrent = s.categoryId === currentCatId;
+              return `
+              <div class="profile-service-row ${isCurrent ? "is-current" : ""}">
+                <div>
+                  <strong>${esc(c ? c.name : s.categoryId)}</strong>
+                  ${isCurrent ? `<span class="verified-badge" style="margin-left:6px;">Current</span>` : ""}
+                  ${s.durationNote ? `<div class="field-hint">${esc(s.durationNote)}</div>` : ""}
+                </div>
+                <div style="display:flex; align-items:center; gap:10px;">
+                  <strong style="color:var(--primary);">${esc(formatINR(s.expectedAmount))}</strong>
+                  <button type="button" class="btn btn--outline btn--xs" data-prof-book="${esc(s.categoryId)}">Book</button>
+                </div>
+              </div>`;
+            })
+            .join("")}
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn--ghost" data-close-modal>Close</button>
+        ${
+          currentService
+            ? `<button type="button" class="btn btn--primary" id="prof-primary-book">Book for ${esc(getCategory(currentCatId)?.name)} (${esc(formatINR(currentService.expectedAmount))})</button>`
+            : ""
+        }
+      </div>
+    `);
+
+    document.getElementById("prof-copy-phone").addEventListener("click", () => copyToClipboard(b.phone, "Phone number"));
+    document.querySelectorAll("[data-prof-book]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cid = btn.getAttribute("data-prof-book");
+        closeModal();
+        openBookingModal(b.id, cid);
+      });
+    });
+    const prim = document.getElementById("prof-primary-book");
+    if (prim) {
+      prim.addEventListener("click", () => {
+        closeModal();
+        openBookingModal(b.id, currentCatId);
+      });
+    }
+  }
+
+  function openPrivacyModal() {
+    showModal(`
+      <div class="modal-header">
+        <div>
+          <h2>Privacy &amp; Visibility Model</h2>
+          <p class="section-subtitle">Designed specifically for safe, transparent ritual booking</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal aria-label="Close modal">${iconSvg("close", "icon")}</button>
+      </div>
+      <div class="modal-body">
+        <ul class="privacy-rule-list" style="gap:14px;">
+          <li class="privacy-rule-item">
+            <span class="rule-dot rule-dot--yes">${iconSvg("phone", "icon icon--sm")}</span>
+            <div>
+              <strong>Bramana Phone Number — Visible to Bookers</strong>
+              <p class="field-hint">Every registered Bramana displays their phone number directly so families can clarify muhurtham, samagri, or chanting requirements before or after booking.</p>
+            </div>
+          </li>
+          <li class="privacy-rule-item">
+            <span class="rule-dot rule-dot--no">${iconSvg("lock", "icon icon--sm")}</span>
+            <div>
+              <strong>Bramana Location — Never Collected or Shown</strong>
+              <p class="field-hint">Registration forms and Bramana records intentionally have zero address, city, area, or PIN code fields. Our schema strips any location properties automatically.</p>
+            </div>
+          </li>
+          <li class="privacy-rule-item">
+            <span class="rule-dot rule-dot--gold">${iconSvg("pin", "icon icon--sm")}</span>
+            <div>
+              <strong>Booker Event Location — Shared Only With the Booked Bramana</strong>
+              <p class="field-hint">When booking a ritual, the requester enters their home or function hall address and optional landmark. Only the specific Bramana booked sees that location on their portal so they can reach on time.</p>
+            </div>
+          </li>
+          <li class="privacy-rule-item">
+            <span class="rule-dot rule-dot--yes">${iconSvg("award", "icon icon--sm")}</span>
+            <div>
+              <strong>Strict Category Separation &amp; Multi-Category Pricing</strong>
+              <p class="field-hint">A Bramana may register for one or many pooja categories with a distinct expected dakshina for each, and appears strictly inside those selected categories only.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--primary" data-close-modal>Got It</button>
+      </div>
+    `);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Master Render
+  // ---------------------------------------------------------------------------
+
+  function render() {
+    updateHeaderBadges();
+
+    document.querySelectorAll(".view").forEach((el) => el.classList.remove("is-active"));
+    document.getElementById(`view-${ui.view}`).classList.add("is-active");
+
+    if (ui.view === "explore") renderExplore();
+    else if (ui.view === "category") renderCategoryView();
+    else if (ui.view === "my-bookings") renderMyBookings();
+    else if (ui.view === "bramana-portal") renderBramanaPortal();
+
+    renderCompareTray();
+  }
+
+  // ---------------------------------------------------------------------------
+  // Global Event Wiring
+  // ---------------------------------------------------------------------------
+
+  function init() {
+    document.getElementById("brand-home-btn").addEventListener("click", () => navigate("explore"));
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => navigate(btn.getAttribute("data-view")));
+    });
+
+    document.getElementById("header-register-btn").addEventListener("click", () => {
+      navigate("bramana-portal", { portalTab: "register" });
+    });
+
+    document.getElementById("privacy-info-btn").addEventListener("click", openPrivacyModal);
+    document.getElementById("footer-privacy-btn").addEventListener("click", openPrivacyModal);
+
+    document.getElementById("footer-reset-btn").addEventListener("click", () => {
+      const ok = window.confirm("Reset all demo Bramanas and bookings back to the initial sample data?");
+      if (!ok) return;
+      store = defaultState();
+      saveState();
+      ui.compareIds = [];
+      ui.exploreQuery = "";
+      ui.exploreGroup = "All";
+      showToast("Demo data reset", "success");
+      navigate("explore");
+    });
+
+    // Backdrop click & Escape to close modal
+    const modalRoot = document.getElementById("modal-root");
+    modalRoot.addEventListener("click", (e) => {
+      if (e.target === modalRoot) closeModal();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modalRoot.hidden) closeModal();
+    });
+
+    render();
+  }
+
+  function safeInit() {
+    try {
+      init();
+    } catch (err) {
+      const main = document.getElementById("main-content");
+      if (main) {
+        main.innerHTML =
+          '<div class="container" style="padding:48px 22px;"><div class="empty-state"><h3>Something went wrong starting VedaSetu</h3><p>' +
+          esc(err && err.message ? err.message : String(err)) +
+          '</p></div></div>';
+      }
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", safeInit);
+  } else {
+    safeInit();
+  }
+})();
+
+  </script>
+</body>
+</html>
